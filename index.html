@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA6 Trapped pickups</title>
+<meta name="claude:search" content="A filterable pickup shot list for a video edit: every pickup, VO line and gameplay capture still needed, with timecodes. Tabs switch between all pickups, pickup footage, VO and ADR, and other notes; chips filter by cast member, and a timeline strip marks where each item sits in the cut. Works like a production call sheet or shot list tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061a1c);--ink:light-dark(#0d1f22,#e9f3f2);--mute:light-dark(#53666a,#9db4b6);
+--line:light-dark(#dce6e6,#16393c);--card:light-dark(#ffffff,#0a2427);--soft:light-dark(#f1f7f6,#0d2c30);
+--deep:#073b3f;--coral:#ff4f7b;--sun:#ffc233;--sea:#14a3a0;
+--cam:light-dark(#0c8c89,#3cc9c4);--game:light-dark(#e03566,#ff6b92);--vo:light-dark(#c98a00,#ffc233);
+--camBg:light-dark(#dff4f3,#0f3b3c);--gameBg:light-dark(#ffe3eb,#45162a);--voBg:light-dark(#fff2cf,#3d3010);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--deep);color:#fff;padding-block:clamp(22px,3.5vw,44px) 22px;background-image:linear-gradient(180deg,#073b3f 0%,#0a4b4f 100%)}
+h1{font:400 clamp(40px,6vw,64px)/1 Bangers,Impact,sans-serif;letter-spacing:.5px;margin:0;color:#fff}
+.sub{margin:8px 0 0;color:#cfe6e5;max-width:68ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.fig{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px}
+.fig b{display:block;font:400 34px/1 Bangers,Impact,sans-serif;letter-spacing:.5px}
+.fig span{font-size:14px;color:#cfe6e5}
+.fig.c b{color:#5fe0dc}.fig.g b{color:#ff8aa8}.fig.v b{color:var(--sun)}.fig.f b{color:#fff}
+.mix{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:14px;background:rgba(255,255,255,.1)}
+.mix i{display:block;height:100%}
+.tl{position:relative;margin-top:22px;height:64px}
+.tl .bar{position:absolute;left:0;right:0;top:24px;height:14px;border-radius:7px;background:rgba(255,255,255,.12)}
+.tl .seg{position:absolute;top:24px;height:14px;background:rgba(255,194,51,.22);border-left:2px solid var(--sun)}
+.tl .lab{position:absolute;top:0;font-size:13px;color:#ffe7a6;transform:translateX(-2px);white-space:nowrap}
+.tl .pin{position:absolute;top:19px;width:6px;height:24px;margin-left:-3px;border-radius:3px;border:0;padding:0;cursor:pointer}
+.tl .pin.off{opacity:.18}
+.tl .pin:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tl .ends{position:absolute;top:44px;left:0;right:0;display:flex;justify-content:space-between;font-size:13px;color:#9fc9c7}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#cfe6e5;margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ctl{background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+@media(min-width:1000px) and (min-height:700px){.ctl{position:sticky;top:0;z-index:5}.it{scroll-margin-top:240px}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:10px}
+.tabs button{font:700 16px/1 "DM Sans",sans-serif;padding:12px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme=dark] .tabs button[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#04201f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#04201f}}
+.tabs small{font-weight:500;opacity:.75;margin-left:4px}
+.chip{font:500 15px/1 "DM Sans",sans-serif;padding:8px 12px 8px 8px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip.plain{padding-left:14px}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 "DM Sans",sans-serif;color:#fff}
+.chip small{color:var(--mute);font-size:13px}
+.lbl{font-size:14px;color:var(--mute);margin-right:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+input,select{font:16px "DM Sans",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
+#q{flex:1 1 220px}
+.act{font:700 15px/1 "DM Sans",sans-serif;min-height:44px;padding:10px 14px;border-radius:10px;border:0;background:var(--coral);color:#fff;cursor:pointer}
+.act.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+main{padding-block:8px 48px}
+.count{color:var(--mute);font-size:15px;margin:14px 0 4px}
+h2{font:400 28px/1.1 Bangers,Impact,sans-serif;letter-spacing:.4px;margin:28px 0 10px;color:var(--ink)}
+h2 small{font:500 14px "DM Sans",sans-serif;color:var(--mute);margin-left:8px;letter-spacing:0}
+.it{display:grid;grid-template-columns:118px minmax(0,1fr) 190px;gap:16px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.it.hl{background:var(--soft);border-radius:12px;padding-inline:12px;transition:background .3s}
+.tc{font:400 26px/1 Bangers,Impact,sans-serif;letter-spacing:.5px}
+.tc small{display:block;font:500 13px/1.4 "DM Sans",sans-serif;color:var(--mute);letter-spacing:0;margin-top:6px}
+.what{font-weight:700;font-size:17px;line-height:1.4}
+.moment{color:var(--mute);font-size:15px;margin-top:2px}
+.note{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink);background:var(--soft);border-radius:10px;padding:10px 12px}
+.note b{font-weight:700;font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.who span{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:3px 10px 3px 3px;border-radius:999px;background:var(--soft)}
+.who span i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 "DM Sans",sans-serif;color:#fff;font-style:normal}
+.who span.txt{padding-left:10px}
+.tags{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pill{font-size:14px;font-weight:700;padding:5px 10px;border-radius:999px}
+.t-cam{background:var(--camBg);color:var(--cam)}.t-game{background:var(--gameBg);color:var(--game)}.t-vo{background:var(--voBg);color:var(--vo)}
+.s-need{border:1.5px solid var(--game);color:var(--game);background:transparent}
+.s-find{border:1.5px solid var(--vo);color:var(--vo);background:transparent}
+.s-oth{border:1.5px solid var(--line);color:var(--mute);background:transparent}
+.src{font-size:13px;color:var(--mute)}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:20px 36px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.it{grid-template-columns:minmax(0,1fr);gap:8px}
+.tc{display:flex;align-items:baseline;gap:10px}.tc small{display:inline;margin:0}
+.tags{flex-direction:row;flex-wrap:wrap}
+.tl .lab.hide-s{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>GTA6 Trapped pickups</h1>
+    <p class="sub">Everything still to film or record for Assembly V2 (31:27), taken from the editor's on-screen notes and the Frame.io comments. Timecodes refer to V2.</p>
+    <div class="figs" id="figs"></div>
+    <div class="mix" id="mix" aria-hidden="true"></div>
+    <div class="tl" id="tl" aria-label="Where each pickup sits in the cut"></div>
+    <div class="legend"><span><i style="background:#3cc9c4"></i>On-camera</span><span><i style="background:#ff6b92"></i>Gameplay capture</span><span><i style="background:#ffc233"></i>VO / ADR</span><span>Click a marker to jump to it</span></div>
+  </div>
+</header>
+
+<div class="ctl">
+  <div class="wrap">
+    <div class="row tabs" role="tablist" id="tabs"></div>
+    <div class="row" id="typeRow"></div>
+    <div class="row" id="cast"></div>
+    <div class="row">
+      <input id="q" type="search" placeholder="Search lines, missions, notes…" aria-label="Search">
+      <select id="st" aria-label="Status">
+        <option value="">Any status</option>
+        <option>Needed</option>
+        <option>Find existing first</option>
+      </select>
+      <button class="act" id="copy" type="button">Copy this list</button>
+      <button class="act ghost" id="clear" type="button">Clear filters</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+</main>
+
+<footer>
+  <div class="wrap">Built from the V2 assembly review: on-screen editor notes plus Frame.io comments #1–#30. "Find existing first" means check the raw footage before booking a pickup.</div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const CAST=[
+ {id:'alan',n:'Alan',c:'#0c8c89'},{id:'alex',n:'Alex',c:'#1f6fd1'},{id:'tanner',n:'Tanner',c:'#e0592a'},
+ {id:'kat',n:'Kat',c:'#d93a8a'},{id:'logan',n:'Logan',c:'#5b6b2e'},{id:'bates',n:'Bates',c:'#7a4bc2'},
+ {id:'shawn',n:'Shawn',c:'#a8761a'},{id:'any',n:'Any player',c:'#56676a'}];
+const TW=['alan','alex'], C1=['alan','alex','shawn','tanner','logan','kat','bates'], C2=['alan','alex','shawn','tanner','logan','kat'], C4=['alan','alex','tanner','kat'], ANY=['any'];
+const SEC=[
+ ['intro','Intro and game start'],['c1','Challenge 1'],['ch1','Chapter 1 gameplay'],['c2','Challenge 2: Steal a Jet'],
+ ['c3','Into Challenge 3'],['ch2','Chapter 2 gameplay'],['c4','Challenge 4: Myths'],['ch5','Into Chapter 5'],
+ ['b2','Best missions: Chapter 2'],['b3','Best missions: Chapter 3'],['b4','Best missions: Chapter 4'],['end','Ending']];
+const T={c:'On-camera',g:'Gameplay capture',v:'VO / ADR'};
+// id, timecode, start sec, section, talent label, cast, what, type, status, moment, source, note
+const I=[
+['P01','0:00–0:30',0,'intro','Twins (Alan & Alex)',TW,'Alternate intro line saying any money they find along the way, they keep','c','Find existing first','Cold open / intro','Frame.io #1 (Kristian)','"Find alt intro mentioning money we find we keep."'],
+['P02','0:00–0:30',2,'intro','VO (Twins)',TW,'Post-intro VO laying out the stakes: $1 million on the line, race to beat the game, eliminations','v','Needed','Right after the intro','Frame.io #1 (Kristian)','"Write post intro VO introducing the stakes."'],
+['P03','0:05–1:11',5,'intro','Logan, Bates',['logan','bates'],'Snippets of Logan and Bates (reactions / banter while starting the game) to cut into the game-start section','c','Find existing first','Everyone starting the game (prologue)','On-screen note + Frame.io #3','NEED LOGAN AND BATES SNIPPETS TO INSERT HERE SINCE THEY ARE MEANT TO BE IN THIS VIDEO  |  #3: "will find a portion where bates talks"'],
+['P04','1:18',78,'c1','VO (Twins)',TW,'Challenge 1 rules VO: what counts as finishing (this mission or all of Chapter 1), how elimination works, last to finish is eliminated','v','Needed','Lead-in to Challenge 1 (aim to be in the challenge ~0:30 into the new cut)','Frame.io #7, #8 (Christian)','"jump straight into a VO outlining the challenge and elimination mechanic… establish that whoever finishes last will be eliminated"'],
+['P05','1:36',96,'c1','All players',C1,'One strategy line from each player on how they\'ll approach Challenge 1 (like the Six Stars video)','c','Find existing first','Start of Challenge 1','Frame.io #13 (Christian)','"do we have lines from each player outlining their strategy for this challenge?… i think you guys mentioned having these lines during our call?"'],
+['P06','2:00',120,'c1','VO (Twins)',TW,'Short context VO that repackages the mission so the cut can skip the package objectives and jump to the firefight','v','Needed','Challenge 1, mid-mission','Frame.io #11 (Christian)','"we can repackage the mission with some quick VO context and focus primarily on the most exciting gameplay moments"'],
+['P07','4:32',272,'c1','VO (Twins)',TW,'"Coming up" tease VO over the best shots from later challenges; remind viewers $1 million is still at stake and it gets harder','v','Needed','Right after the first elimination (Bates)','Frame.io #18 (Christian)','"add a quick \'coming up\' VO paired with some of the strongest shots from the upcoming challenges… remind them that there\'s still $1 million at stake"'],
+['P08','4:38–4:49',278,'ch1','Twins (Alan & Alex)',TW,'A Twins take / reaction for this moment: pull one from existing footage or film a new one','c','Find existing first','Start of between-challenge gameplay (Jason scene)','On-screen note','WOULD LIKE TO FIND A TWINS TAKE FOR THIS / CREATE ONE!'],
+['P09','4:48',288,'ch1','Players (gameplay)',ANY,'Gameplay of players finishing Chapter 1 and moving on to Chapter 2','g','Find existing first','Between Challenge 1 and 2','Frame.io #19 (Christian)','"in between challenge 1 and two, we should show people completing chapter 1 and moving on to chapter 2"'],
+['P10','5:00–5:02',300,'ch1','VO (Twins)',TW,'VO line: "Starting with collecting the rent from Mandy."','v','Needed','Between-challenge gameplay','On-screen note','VO: STARTING WITH COLLECTING THE RENT FROM MANDY'],
+['P11','5:34–5:40',334,'ch1','VO (Twins)',TW,'VO line: "Some of us were pretty sneaky."','v','Needed','Between-challenge gameplay','On-screen note','VO - SOME OF US WERE PRETTY SNEAKY'],
+['P12','5:55–6:01',355,'ch1','VO (Twins)',TW,'VO line: "And some of us… well, we\'re struggling a bit." Optional: gameplay of Logan dying here too','v','Needed','Between-challenge gameplay','On-screen note','VO - AND SOME OF US... WELL, WE\'RE STRUGGLING A BIT. (POSSIBLY HAVE LOGAN ALSO DIE HERE)'],
+['P13','6:21–6:24',381,'ch1','VO (Twins)',TW,'VO line: "After helping Brian for a bit, it was finally time to get Lucia out of prison."','v','Needed','Between-challenge gameplay','On-screen note','VO - AFTER HELPING BRIAN FOR A BIT, IT WAS FINALLY TIME TO GET LUCIA OUT OF PRISON.'],
+['P14','6:25–7:09',385,'ch1','VO (Twins)',TW,'ADR about making progress, up until Donnie gets himself into trouble (progression time skip). Lines still need writing','v','Needed','Progression time skip','On-screen note','PROGRESSION TIME SKIP? WE CAN HAVE SOME ADR TALKING ABOUT MAKING PROGRESS UNTIL DONNIE GETS HIMSELF INTO TROUBLE.'],
+['P15','7:09–7:10',429,'ch1','Players (gameplay)',ANY,'Gameplay of Donnie\'s deal going bad and the bikers trying to kill him','g','Needed','Donnie mission, Chapter 1','On-screen note + Frame.io #2','PICKUP OF DONNIE GETTING HIS DEAL TURNED BAD AND THE BIKERS TRYING TO KILL HIM  |  #2: "theres an awesome mission where donnie dies that would be great to possibly include"'],
+['P16','7:10–7:41',430,'ch1','Players (gameplay)',ANY,'Re-record this mission from other angles, showing Donnie making one last mistake before he dies later in Chapter 1','g','Needed','Donnie mission, Chapter 1','On-screen note','POSSIBLY RERECORD THIS MISSION WITH OTHER ANGLES SHOWS DONNIE MAKING 1 LAST MISTAKE BEFORE HE DIES LATER IN CHAPTER 1'],
+['P17','7:42–7:53',462,'ch1','VO (Twins)',TW,'VO about hanging out with Lucia until a friend from prison reaches out about a job (line needs writing)','v','Needed','Between-challenge gameplay','On-screen note','VO - ABOUT HANGING OUT WITH LUCIA UNTIL A FRIEND FROM PRISON REACHES OUT ABOUT A JOB'],
+['P18','7:54–8:02',474,'ch1','Twins (Alan & Alex)',TW,'A line from one of the Twins hinting they hope this handshake doesn\'t backfire (on camera or as VO)','c','Needed','Handshake scene','On-screen note (top of frame)','COULD POSSIBLY HAVE ONE OF THE TWINS ALLUDE TO HOPING THIS HANDSHAKE DOESN\'T BACKFIRE'],
+['P19','8:03–8:15',483,'ch1','VO (Twins)',TW,'VO line: "After meeting Mattia, things started to get a little crazy." (temp line)','v','Needed','Between-challenge gameplay','On-screen note','VO - AFTER MEETING MATTIA THINGS STARTED TO GET A LITTLE CRAZY (TEMP.)'],
+['P20','8:16–8:45',496,'ch1','Twins (Alan & Alex)',TW,'Camera angle of the Twins playing this sequence (night drive into the balcony scene)','c','Needed','End of Chapter 1 gameplay, before Challenge 2','On-screen note','WOULD LOVE AN ANGLE OF THIS WITH THE TWINS'],
+['P21','8:47',527,'c2','VO (Twins)',TW,'Challenge 2 (Steal a Jet) VO: the objective, how they win, what gets them eliminated','v','Needed','Lead-in to Challenge 2','Frame.io #21 (Christian)','"we need a clear, concise VO or line of dialogue outlining what the players need to do, how they win, and what puts them at risk of elimination"'],
+['P22','8:49',529,'c2','All players',C2,'Strategy line from each player going into Challenge 2','c','Find existing first','Start of Challenge 2','Frame.io #22 (Christian)','"ideally, every player should have lines outlining their plan going into EVERY challenge"'],
+['P23','10:52',652,'c2','Logan',['logan'],'Bigger elimination reaction from Logan (angry or visibly frustrated at losing his shot at $1M), plus a VO line stating he\'s eliminated','c','Needed','Logan\'s elimination (right now he just stands up)','Frame.io #23 (Christian) + on-screen label','"add a quick VO explicitly stating that he\'s been eliminated and pair it with a stronger reaction from him"  |  On screen: LOGAN ELIMINATED'],
+['P24','10:54',654,'c3','Players (gameplay)',ANY,'Up to 1 min of gameplay before Challenge 3, with at least one player reaching Chapter 3','g','Find existing first','Between Challenge 2 and 3','Frame.io #24 (Christian)','"ideally, we see at least one player advance to chapter 3"'],
+['P25','~11:00',660,'c3','VO (Twins)',TW,'Challenge 3 VO: the objective, how they win, what gets them eliminated','v','Needed','Lead-in to Challenge 3','Frame.io #21 (applies to every challenge)','"same goes for EVERY challenge throughout the video"'],
+['P26','17:27–17:41',1047,'ch2','VO (Twins)',TW,'VO line: "Now let\'s get back to that job for Mattia." (temp line)','v','Needed','After Shawn\'s elimination','On-screen note','VO - NOW LET\'S GET BACK TO THAT JOB FOR MATTIA (TEMP.)'],
+['P27','17:42–21:28',1062,'ch2','Twins (Alan & Alex)',TW,'Twins playing this last mission (recommended capture)','g','Needed','Chapter 2 mission after Shawn\'s elimination','On-screen note (top right)','WOULD DEF RECOMMEND THE TWINS PLAYING THIS LAST MISSION.'],
+['P28','17:42–21:28',1063,'ch2','Tanner, Kat',['tanner','kat'],'Snippets of Tanner and Kat during this mission, since Shawn is out','c','Needed','Same mission','On-screen note (top right)','MAY ALSO WANT SOME TANNER AND KAT SNIPPETS SINCE SHAWN WAS ELIMINATED.'],
+['P29','20:33',1233,'ch2','Players (gameplay)',ANY,'Gameplay of someone (ideally everyone) advancing to Chapter 4 before Challenge 4','g','Find existing first','Before Challenge 4','Frame.io #29 (Christian)','"ahead of challenge 4, someone if not everyone should advance to chapter 4"'],
+['P30','21:29–21:31',1289,'c4','VO (Twins)',TW,'Myths challenge rules ADR: bust the myths; whoever completes the fewest is eliminated (confirm the rule). Also covers Kat\'s elimination','v','Needed','Transition into the Myths challenge (Challenge 4)','On-screen card + Frame.io #28','CHAPTER 2 GRAPHIC / SEQUENCE TRANSITION - MYTHS ELIMINATION 4 (KAT) + LEAST COMPLETED MYTHS ELIMINATION ADR  |  #28: "i assume the last player to bust all the myths gets eliminated?"'],
+['P31','21:31',1291,'c4','All players',C4,'Strategy line from each player going into the Myths challenge','c','Find existing first','Start of Challenge 4','Frame.io #22, #25 (every challenge)','"we should have lines like these from every player going into every challenge"'],
+['P32','21:51–22:04',1311,'c4','Alex',['alex'],'Re-capture Alex doing the Crab Island myth: outfits don\'t match and he doesn\'t see the crab in the current take (his walkthrough is the better one)','g','Needed','Crab Island myth','On-screen note','NEED PICKUP OF ALEX GETTING THIS - OUTFITS DONT MATCH AND HE DIDNT SEE THE CRAB (BUT HIS WALKTHROUGH WAS BETTER)'],
+['P33','22:14–22:16',1334,'c4','Alex',['alex'],'Gameplay of Alex finding Bigfoot (a black placeholder card is there now)','g','Needed','Bigfoot myth','On-screen placeholder card','FOOTAGE NEEDED FOR ALEX FINDING BIGFOOT'],
+['P34','22:44–22:46',1364,'c4','VO (Twins)',TW,'Towtruck myth ADR (still needs writing)','v','Needed','Towtruck myth','On-screen note','TOWTRUCK MYTH ADR - NEEDS WRITING'],
+['P35','23:00–23:03',1380,'c4','Player in shot',ANY,'Reshoot this with C4, since these can actually be opened (or fix with AI instead)','g','Needed','Myths challenge','On-screen note','AI / RESHOOT WITH C4 SINCE THESE CAN ACTUALLY OPEN'],
+['P36','23:08, 23:42–24:01, 25:38–27:27',1388,'c4','Tanner',['tanner'],'Possible pickup to pad Tanner\'s myth stats: extra myth attempts / completions from Tanner','g','Needed','Tanner\'s myths run','On-screen note','MAY NEED PICKUP FOR TANNER TO FLUFF HIS MYTHS STATS'],
+['P37','24:02–24:04',1442,'c4','VO (Twins)',TW,'Demonic ritual myth ADR (still needs writing)','v','Needed','Demonic ritual myth','On-screen note','DEMONIC RITUAL MYTH ADR - NEEDS WRITING'],
+['P38','27:55',1675,'ch5','Players (gameplay)',ANY,'Gameplay of players entering Chapter 5 after Challenge 4','g','Find existing first','After Challenge 4','Frame.io #30 (Christian)','"we should be entering chapter 5 after this 4th challenge."'],
+['P39','27:55–27:58',1675,'b2','Players (gameplay)',ANY,'Ch. 2 best mission 1: searching the ambulance for pain meds, only for someone to be stealing them','g','Needed','Chapter 2 "best missions" card','On-screen card: Chapter 2 shot list','1. SEARCHING THE AMBULANCE FOR PAIN MEDS, JUST FOR SOMEONE TO BE STEALING THEM.'],
+['P40','27:55–27:58',1675,'b2','Remaining players',['alan','alex','tanner'],'Ch. 2 best mission 2: meeting Vicki / meeting her boss. Shawn\'s POV exists; need the players who are left (or rearrange the eliminations and leave a note)','g','Needed','Chapter 2 "best missions" card','On-screen card: Chapter 2 shot list','2. MEETING VICKI / MEETING HER BOSS (WE HAVE SHAWNS PERSPECTIVE BUT WE NEED THE BOYS THAT ARE LEFT - OR WE CAN REARRANGE THE ELIMS? JUST LEAVE NOTES FOR THAT IF NEEDED!)'],
+['P41','27:55–27:58',1675,'b2','Players (gameplay)',ANY,'Ch. 2 best mission 3: helping Dunk rob meds from Dr. Bill; turns into a big gunfight and gets Jason back on his feet','g','Needed','Chapter 2 "best missions" card','On-screen card: Chapter 2 shot list','3. HELPING DUNK ROB MEDS FROM DR. BILL, THAT TURNS INTO A BIG GUNFIGHT AND HELPS GET JASON ON HIS FEET'],
+['P42','27:55–27:58',1676,'b2','Players (gameplay)',ANY,'Ch. 2 best mission 4: robbery sequence with Jason and Lucia, including robbing the strip club','g','Needed','Chapter 2 "best missions" card','On-screen card: Chapter 2 shot list','4. ROBBERY SEQUENCE WITH JASON AND LUCIA INCLUDING ROBBING THE STRIP CLUB'],
+['P43','27:55–27:58',1676,'b2','Players (gameplay)',ANY,'Ch. 2 best mission 5: the final mission leading into Vice City','g','Needed','Chapter 2 "best missions" card','On-screen card: Chapter 2 shot list','5. THE FINAL MISSION LEADING INTO VICE CITY'],
+['P44','27:59–28:02',1679,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 1: Boobie Time, the intro mission meeting Daquan','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','1. BOOBIE TIME / THE INTRO MISSION MEETING DAQUAN'],
+['P45','27:59–28:02',1679,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 2: Meet the Heders, meeting back up with Brian about getting in touch with Raul','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','2. MEET THE HEDERS. MEETING BACK WITH BRIAN TALKING ABOUT GETTING IN TOUCH WITH RAUL.'],
+['P46','27:59–28:02',1680,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 3: First Impressions, meeting Raul for the first time','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','3. FIRST IMPRESSIONS. MEETING RAUL FOR THE FIRST TIME.'],
+['P47','27:59–28:02',1680,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 4: Ride or Die (a funny mission; may be story-related)','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','4. RIDE OR DIE (JUST A FUNNY MISSION, MAY BE STORY RELATED)'],
+['P48','27:59–28:02',1681,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 5: all the setups for the cartel heist, if possible','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','5. (ALL THE SETUPS FOR THE CARTEL HIEST IF POSSIBLE)'],
+['P49','27:59–28:02',1681,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 6: Bricked Up, which brings back the corrupt cops','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','6. BRICKED UP - BRINGS BACK THE CORRUPT COPS'],
+['P50','27:59–28:02',1682,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 7: Credit Check, meeting Valentina (important for story)','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','7. CREDIT CHECK / MEETING VALENTINA (IMPORTANT FOR STORY)'],
+['P51','27:59–28:02',1682,'b3','Players (gameplay)',ANY,'Ch. 3 best mission 8: the heist itself','g','Needed','Chapter 3 "best missions" card','On-screen card: Chapter 3 shot list','THE HIEST ITSELF.'],
+['P52','31:19–31:22',1879,'b4','Players (gameplay)',ANY,'Ch. 4 best mission 1: Lawyer Up, meeting Raul with the hard drive. (Ch. 4 priority: show Jason and Lucia apart while Lucia infiltrates the enemy gang)','g','Needed','Chapter 4 "best missions" card','On-screen card: Chapter 4 shot list','THE REAL IMPORTANT STUFF HERE IS TO POTRAY THE SEPERATION OF JASON AND LUCIA WHILE LUCIA TRIES TO INFILTRATE THE ENEMY GANG.  1. LAWYER UP / MEETING RAUL WITH THE HARD DRIVE'],
+['P53','31:19–31:22',1879,'b4','Players (gameplay)',ANY,'Ch. 4 best mission 2: Party Hard, the Megamundo action sequence','g','Needed','Chapter 4 "best missions" card','On-screen card: Chapter 4 shot list','2. PARTY HARD - MEGAMUNDO ACTION SEQUENCE.'],
+['P54','31:19–31:22',1880,'b4','Players (gameplay)',ANY,'Ch. 4 best mission 3: workout montage while Lucia is training','g','Needed','Chapter 4 "best missions" card','On-screen card: Chapter 4 shot list','3. WORKOUT MONTAGE WHILE LUCIA IS TRAINING'],
+['P55','31:19–31:22',1880,'b4','Players (gameplay)',ANY,'Ch. 4 best mission 4: Making Gains + Blood, Sweat and Gear (Lucia getting into the gang)','g','Needed','Chapter 4 "best missions" card','On-screen card: Chapter 4 shot list','4. MAKING GAINS + BLOOD SWEAT AND GEAR (HER GETTING INTO THE GANG'],
+['P56','31:19–31:22',1881,'b4','Players (gameplay)',ANY,'Ch. 4 best mission 5: VCIA Takeover / Power Play','g','Needed','Chapter 4 "best missions" card','On-screen card: Chapter 4 shot list','5. VCIA TAKEOVER / POWER PLAY'],
+['P57','31:19–31:22',1881,'b4','Players (gameplay)',ANY,'Ch. 4 best mission 6: VCIA Takedown / Airport Heist (any of the setup missions work too)','g','Needed','Chapter 4 "best missions" card','On-screen card: Chapter 4 shot list','6. VCIA TAKEDOWN / AIRPORT HEIST (ANY OF THE SETUP WILL BE NICE)'],
+['P58','31:25–31:26',1885,'end','Players (gameplay)',ANY,'Game ending footage (a "GAME ENDING" placeholder card is there now)','g','Needed','End of video','On-screen placeholder card','GAME ENDING']
+].map(a=>({id:a[0],tc:a[1],t:a[2],sec:a[3],talent:a[4],cast:a[5],what:a[6],type:a[7],status:a[8],moment:a[9],src:a[10],note:a[11]}));
+const O=[
+['0:00–4:15',0,'Have Bates eliminated by around 2:20, so Challenge 1 likely needs to be cut down','Edit','Frame.io #1 (Kristian)'],
+['0:02',2,'Change the bag slug to $1 million, or remove it','Graphic','Frame.io #6 (Christian)'],
+['0:04–1:11',4,'Trim the game-start section way down; keep one quick funny moment; Challenge 1 should be underway ~0:30 in','Edit','Frame.io #7 (Christian)'],
+['~1:11',71,'SEGMENT / SCENE TRANSITION – PROLOGUE TO ELIMINATION CHALLENGE ONE','Graphic','On-screen note'],
+['1:12–1:15',72,'COUNTDOWN GRAPHIC','Graphic','On-screen note'],
+['1:16–1:25',76,'ANY "DRUGS" SEEN SHOULD BE REPLACED WITH PACKAGES PER TWINS','VFX / AI','On-screen note'],
+['1:27',87,'Personalized progress bar for each player (profile pic + player color, 100% = mission complete)','Graphic','Frame.io #9 (Christian)'],
+['2:07',127,'Cut the Bubba stuff','Edit','Frame.io #12 (Christian)'],
+['2:57',177,'This is funny, keep it','Edit','Frame.io #14 (Christian)'],
+['3:39',219,'Second finisher within 5–10 s of Shawn; rapid-fire the rest until the final two, then ~20 s of tension','Edit','Frame.io #15 (Christian)'],
+['4:04',244,'Play this line over Kat and Cop\'s footage; reach this point ~1:30 in','Edit','Frame.io #16 (Christian)'],
+['4:14',254,'Intercut Cop and Kat more; tense, building music','Edit / music','Frame.io #17 (Christian)'],
+['4:25',265,'Bates is now eliminated around 3:40; more to trim','Edit','Frame.io #4 (Kristian)'],
+['4:28–4:34',268,'PLACEMENT GRAPHIC: 1. Shawn 2. Tanner 3. Alan 4. Logan 5. Alex 6. Kat – Last: Bates','Graphic','On-screen note'],
+['4:32',272,'Wrap Challenge 1 around the 2:00 mark','Edit','Frame.io #5 (Kristian)'],
+['4:35–4:37',275,'TRANSITION GRAPHIC / MAP TO JASON\'S HOME','Graphic','On-screen note'],
+['4:39–8:45',279,'Gameplay between challenges: 2 minutes max; add a recurring countdown timer to the next elimination','Edit / graphic','Frame.io #20 (Christian)'],
+['8:46',526,'SEGMENT / SCENE TRANSITION – CHAPTER 1 GAMEPLAY TO ELIMINATION CHALLENGE (STEAL A JET)','Graphic','On-screen note'],
+['11:18',678,'These Challenge 3 strategy lines are the model for every challenge','Reference','Frame.io #25 (Christian)'],
+['16:12',972,'Play up how neck and neck they are: low health, more intercutting, suspense before Shawn\'s death','Edit','Frame.io #26 (Christian)'],
+['17:40',1060,'Don\'t show Shawn after he\'s eliminated','Edit','Frame.io #27 (Christian)'],
+['21:30',1290,'CRAB ISLAND MYTH (label)','Graphic','On-screen note'],
+['23:17',1397,'MERMAID MYTH (label)','Graphic','On-screen note'],
+['23:28–23:37',1408,'AI HANDGUN TO BE RPG','VFX / AI','On-screen note'],
+['25:10',1510,'STEALING A CRUISE SHIP MYTH (label)','Graphic','On-screen note'],
+['25:29–25:36',1529,'POSSIBLE AI HERE SOMEWHERE OF HIM TAKING IT (LIKE THE ORIGINAL MYTHS VIDEO?)','VFX / AI','On-screen note'],
+['27:28',1648,'SCORE GRAPHIC','Graphic','On-screen note']
+].map(a=>({tc:a[0],t:a[1],note:a[2],cat:a[3],src:a[4]}));
+const DUR=1887;
+const MARKS=[[78,'C1'],[527,'C2'],[654,'C3'],[1289,'C4'],[1675,'Best missions']];
+const TABS=[['all','All pickups'],['footage','Pickup footage'],['vo','VO / ADR'],['other','Other notes']];
+const S={tab:'all',type:'',cast:'',st:'',q:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const castOf=id=>CAST.find(c=>c.id===id);
+const typeCls={c:'t-cam',g:'t-game',v:'t-vo'}, typeCol={c:'#3cc9c4',g:'#ff6b92',v:'#ffc233'};
+const stCls=s=>s==='Needed'?'s-need':s==='Find existing first'?'s-find':'s-oth';
+
+function inTab(it,tab){return tab==='all'?true:tab==='vo'?it.type==='v':tab==='footage'?it.type!=='v':false}
+function match(it,ignoreCast){
+  if(!inTab(it,S.tab))return false;
+  if(S.tab==='footage'&&S.type&&it.type!==S.type)return false;
+  if(!ignoreCast&&S.cast&&!it.cast.includes(S.cast))return false;
+  if(S.st&&it.status!==S.st)return false;
+  if(S.q){const h=(it.id+' '+it.tc+' '+it.talent+' '+it.what+' '+it.moment+' '+it.src+' '+it.note).toLowerCase();if(!h.includes(S.q))return false}
+  return true;
+}
+function matchO(o){if(!S.q)return true;return (o.tc+' '+o.note+' '+o.cat+' '+o.src).toLowerCase().includes(S.q)}
+
+function figs(){
+  const n=k=>I.filter(i=>i.type===k).length, f=I.filter(i=>i.status==='Find existing first').length;
+  $('figs').innerHTML=[['c',n('c'),'On-camera pickups'],['g',n('g'),'Gameplay captures'],['v',n('v'),'VO / ADR lines'],['f',f,'Check raw footage first']]
+    .map(([k,v,l])=>`<div class="fig ${k}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('mix').innerHTML=['c','g','v'].map(k=>`<i style="width:${n(k)/I.length*100}%;background:${typeCol[k]}"></i>`).join('');
+}
+function timeline(){
+  const pct=t=>Math.min(99.6,t/DUR*100);
+  const marks=MARKS.map(([t,l],i)=>`<span class="lab${i===4?'':' hide-s'}" style="left:${pct(t)}%">${esc(l)}</span><span class="seg" style="left:${pct(t)}%;width:2px"></span>`).join('');
+  const pins=I.map(it=>`<button class="pin" data-id="${it.id}" style="left:${pct(it.t)}%;background:${typeCol[it.type]}" title="${esc(it.id+' · '+it.tc+' · '+it.what)}" aria-label="${esc(it.id+' at '+it.tc)}"></button>`).join('');
+  $('tl').innerHTML=`<div class="bar"></div>${marks}${pins}<div class="ends"><span>0:00</span><span>15:00</span><span>31:27</span></div>`;
+}
+function tabs(){
+  const cnt={all:I.length,footage:I.filter(i=>i.type!=='v').length,vo:I.filter(i=>i.type==='v').length,other:O.length};
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${S.tab===k}">${l}<small>${cnt[k]}</small></button>`).join('');
+}
+function typeRow(){
+  const r=$('typeRow');
+  if(S.tab!=='footage'){r.style.display='none';r.innerHTML='';return}
+  r.style.display='flex';
+  const opts=[['','All footage'],['c','On-camera'],['g','Gameplay capture']];
+  r.innerHTML=`<span class="lbl">Type</span>`+opts.map(([k,l])=>{const n=I.filter(i=>i.type!=='v'&&(!k||i.type===k)).length;return `<button class="chip plain" data-type="${k}" aria-pressed="${S.type===k}">${l} <small>${n}</small></button>`}).join('');
+}
+function castRow(){
+  const r=$('cast');
+  if(S.tab==='other'){r.style.display='none';r.innerHTML='';return}
+  r.style.display='flex';
+  r.innerHTML=`<span class="lbl">Cast</span>`+CAST.map(c=>{const n=I.filter(i=>match(i,true)&&i.cast.includes(c.id)).length;
+    return `<button class="chip" data-cast="${c.id}" aria-pressed="${S.cast===c.id}"><span class="av" style="background:${c.c}">${c.id==='any'?'·':esc(c.n[0])}</span>${esc(c.n)} <small>${n}</small></button>`}).join('');
+}
+function whoHtml(it){
+  if(it.cast[0]==='any')return `<div class="who"><span class="txt">${esc(it.talent)}</span></div>`;
+  const vo=it.type==='v'?' (VO)':'';
+  return `<div class="who">${it.cast.map(id=>{const c=castOf(id);return `<span><i style="background:${c.c}">${esc(c.n[0])}</i>${esc(c.n)}${vo}</span>`}).join('')}</div>`;
+}
+function list(){
+  const L=$('list');
+  if(S.tab==='other'){
+    const rows=O.filter(matchO);
+    $('count').textContent=`${rows.length} notes that need no filming: graphics, VFX / AI fixes and edit notes`;
+    L.innerHTML=rows.length?rows.map(o=>`<div class="it"><div class="tc">${esc(o.tc)}</div><div><div class="what">${esc(o.note)}</div><div class="src">${esc(o.src)}</div></div><div class="tags"><span class="pill s-oth">${esc(o.cat)}</span></div></div>`).join(''):empty();
+    return;
+  }
+  const rows=I.filter(i=>match(i));
+  const who=S.cast?` for ${castOf(S.cast).n}`:'';
+  $('count').textContent=`${rows.length} of ${I.length} items${who}`;
+  if(!rows.length){L.innerHTML=empty();return}
+  L.innerHTML=SEC.map(([k,l])=>{const r=rows.filter(i=>i.sec===k);if(!r.length)return '';
+    return `<h2>${esc(l)}<small>${r.length}</small></h2>`+r.map(it=>`<div class="it" id="${it.id}">
+      <div class="tc">${esc(it.tc)}<small>${it.id}</small></div>
+      <div><div class="what">${esc(it.what)}</div><div class="moment">${esc(it.moment)}</div>${whoHtml(it)}
+        <div class="note"><b>${esc(it.src)}</b>${esc(it.note)}</div></div>
+      <div class="tags"><span class="pill ${typeCls[it.type]}">${T[it.type]}</span><span class="pill ${stCls(it.status)}">${esc(it.status)}</span></div>
+    </div>`).join('')}).join('');
+}
+const empty=()=>`<div class="empty">Nothing matches these filters.</div>`;
+function pins(){for(const p of document.querySelectorAll('.pin')){const it=I.find(i=>i.id===p.dataset.id);p.classList.toggle('off',S.tab==='other'||!match(it))}}
+function render(){tabs();typeRow();castRow();list();pins();save()}
+function save(){
+  const h=S.tab+(S.cast?'-'+S.cast:'');
+  if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);
+  try{localStorage.setItem('pickups-filters',JSON.stringify({type:S.type,st:S.st}))}catch(e){}
+}
+function load(){
+  const h=location.hash.slice(1).split('-');
+  S.tab=TABS.some(t=>t[0]===h[0])?h[0]:'all';
+  S.cast=CAST.some(c=>c.id===h[1])?h[1]:'';
+  try{const p=JSON.parse(localStorage.getItem('pickups-filters')||'{}');S.type=p.type||'';S.st=p.st||'';}catch(e){}
+  $('st').value=S.st;
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+function asText(){
+  if(S.tab==='other')return O.filter(matchO).map(o=>`${o.tc}  ${o.note} (${o.cat}; ${o.src})`).join('\n');
+  const rows=I.filter(i=>match(i));
+  const head=`GTA6 Trapped pickups${S.cast?' for '+castOf(S.cast).n:''} (${TABS.find(t=>t[0]===S.tab)[1]}), V2 timecodes`;
+  return head+'\n\n'+rows.map(i=>`${i.id}  ${i.tc}  [${T[i.type]} · ${i.status}]\n${i.what}\nWho: ${i.talent}\nMoment: ${i.moment}`).join('\n\n');
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){S.tab=b.dataset.tab;if(S.tab!=='footage')S.type='';render();return}
+  if(b.dataset.type!==undefined){S.type=b.dataset.type;render();return}
+  if(b.dataset.cast){S.cast=S.cast===b.dataset.cast?'':b.dataset.cast;render();return}
+  if(b.classList.contains('pin')){
+    const it=I.find(i=>i.id===b.dataset.id);
+    if(S.tab==='other'||!match(it)){S.tab='all';S.type='';S.cast='';S.st='';S.q='';$('q').value='';$('st').value='';render()}
+    const el=$(it.id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1600)}
+    return;
+  }
+  if(b.id==='clear'){S.type='';S.cast='';S.st='';S.q='';$('q').value='';$('st').value='';render();return}
+  if(b.id==='copy'){
+    const txt=asText();
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy was blocked here'))}catch(err){toast('Copy was blocked here')}
+  }
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();list();pins();castRow()});
+$('st').addEventListener('change',e=>{S.st=e.target.value;render()});
+window.addEventListener('hashchange',()=>{load();render()});
+
+figs();timeline();load();render();
+}
+</script>
+</body>
+</html>
