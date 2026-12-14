@@ -262,7 +262,7 @@ const O=[
 ['25:29–25:36',1529,'POSSIBLE AI HERE SOMEWHERE OF HIM TAKING IT (LIKE THE ORIGINAL MYTHS VIDEO?)','VFX / AI','On-screen note'],
 ['27:28',1648,'SCORE GRAPHIC','Graphic','On-screen note']
 ].map((a,i)=>({id:'O'+String(i+1).padStart(2,'0'),tc:a[0],t:a[1],note:a[2],cat:a[3],src:a[4]}));
-// React footage. v2: clip cut from the V2 assembly (file = clips/<v2>.mp4 in the private copy). beat/around: not captured yet.
+// React footage. v2: clip cut from the V2 assembly (file = clips/<v2>.mp4). beat/around: not captured yet.
 const RV=(v2,range,file,what)=>({v2,range,file,what});
 const RC=(beat,around)=>({beat,around,online:[]});
 const MIS='the mission-start cutscene (15–20 s) before it and the mission-passed screen (5–10 s) after';
@@ -522,7 +522,7 @@ $('list').addEventListener('change',e=>{
 });
 
 figs();timeline();load();render();
-// Clips ship only with the private copy; the public page shows the clip names without players.
+// A player shows for every clip listed in clips/clips.json.
 fetch('clips/clips.json').then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){CLIPS=new Set(a.map(String));list()}}).catch(()=>{});
 }
 </script>

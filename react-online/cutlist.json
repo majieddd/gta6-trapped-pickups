@@ -1,0 +1,499 @@
+{
+ "P09": {
+  "slug": "ch1-to-ch2",
+  "sections": [
+   {
+    "video": "dckQ56Ro5_0",
+    "start": 745,
+    "end": 837,
+    "what": "End of the getaway and the mission end"
+   },
+   {
+    "video": "YuS9EunFmrs",
+    "start": 0,
+    "end": 30,
+    "what": "Chapter 2 opens"
+   }
+  ]
+ },
+ "P24": {
+  "slug": "ch2-to-ch3",
+  "sections": [
+   {
+    "video": "ALuzezVU_JQ",
+    "start": 567,
+    "end": 627,
+    "what": "End of the pursuit, leaving for Vice City"
+   },
+   {
+    "video": "O0TGMmuaaUE",
+    "start": 0,
+    "end": 30,
+    "what": "Chapter 3 opens"
+   }
+  ]
+ },
+ "P29": {
+  "slug": "ch3-to-ch4",
+  "sections": [
+   {
+    "video": "BmbJh4BADIY",
+    "start": 1580,
+    "end": 1697,
+    "what": "Heist aftermath"
+   },
+   {
+    "video": "2goxJYA1HdY",
+    "start": 0,
+    "end": 30,
+    "what": "Chapter 4 opens"
+   }
+  ]
+ },
+ "P38": {
+  "slug": "ch4-to-ch5",
+  "sections": [
+   {
+    "video": "qYBCLhD0eH0",
+    "start": 30787,
+    "end": 30887,
+    "what": "End of Starting From Zero"
+   },
+   {
+    "video": "jh1zH8JHDFA",
+    "start": 0,
+    "end": 30,
+    "what": "Chapter 5 opens"
+   }
+  ]
+ },
+ "P33": {
+  "slug": "bigfoot",
+  "sections": [
+   {
+    "video": "D7KLT5aMvvk",
+    "start": 0,
+    "end": 211,
+    "what": "The whole first encounter"
+   }
+  ]
+ },
+ "P39": {
+  "slug": "ambulance",
+  "sections": [
+   {
+    "video": "rT7mEeUlagU",
+    "start": 0,
+    "end": 216,
+    "what": "The whole mission"
+   }
+  ]
+ },
+ "P40": {
+  "slug": "vicki-and-frankie",
+  "sections": [
+   {
+    "video": "I3LZ5yDLClE",
+    "start": 0,
+    "end": 25,
+    "what": "Mission start with Vicki"
+   },
+   {
+    "video": "I3LZ5yDLClE",
+    "start": 430,
+    "end": 640,
+    "what": "Waiting for Frankie through meeting him in the office"
+   }
+  ]
+ },
+ "P41": {
+  "slug": "dr-bill-gunfight",
+  "sections": [
+   {
+    "video": "sad_2h4bqTU",
+    "start": 0,
+    "end": 35,
+    "what": "Dunk brings up Dr. Bill"
+   },
+   {
+    "video": "sad_2h4bqTU",
+    "start": 530,
+    "end": 640,
+    "what": "Confronting Dr. Bill"
+   },
+   {
+    "video": "sad_2h4bqTU",
+    "start": 890,
+    "end": 985,
+    "what": "The shootout"
+   }
+  ]
+ },
+ "P42": {
+  "slug": "strip-club-robbery",
+  "sections": [
+   {
+    "video": "SgYSf7nELuk",
+    "start": 721,
+    "end": 751,
+    "what": "Afternoon Delight starts"
+   },
+   {
+    "video": "SgYSf7nELuk",
+    "start": 1455,
+    "end": 1570,
+    "what": "Robbing Frankie's office"
+   }
+  ]
+ },
+ "P43": {
+  "slug": "into-vice-city",
+  "sections": [
+   {
+    "video": "ALuzezVU_JQ",
+    "start": 0,
+    "end": 20,
+    "what": "Leaving the motel"
+   },
+   {
+    "video": "ALuzezVU_JQ",
+    "start": 513,
+    "end": 627,
+    "what": "High-speed pursuit to the end"
+   }
+  ]
+ },
+ "P44": {
+  "slug": "meeting-drequan",
+  "sections": [
+   {
+    "video": "Jt_SeKD9A8c",
+    "start": 15,
+    "end": 95,
+    "what": "Dre'Quan"
+   },
+   {
+    "video": "Jt_SeKD9A8c",
+    "start": 735,
+    "end": 830,
+    "what": "Boobie lets them in"
+   },
+   {
+    "video": "Jt_SeKD9A8c",
+    "start": 882,
+    "end": 897,
+    "what": "Mission end"
+   }
+  ]
+ },
+ "P45": {
+  "slug": "brian-raul",
+  "sections": [
+   {
+    "video": "y5PFNTOfY1o",
+    "start": 0,
+    "end": 20,
+    "what": "Mission start"
+   },
+   {
+    "video": "y5PFNTOfY1o",
+    "start": 585,
+    "end": 665,
+    "what": "Brian brings up Raul"
+   },
+   {
+    "video": "y5PFNTOfY1o",
+    "start": 770,
+    "end": 800,
+    "what": "\"This Raul?\""
+   }
+  ]
+ },
+ "P46": {
+  "slug": "meeting-raul",
+  "sections": [
+   {
+    "video": "5o2AX0Kt88s",
+    "start": 0,
+    "end": 20,
+    "what": "Mission start"
+   },
+   {
+    "video": "5o2AX0Kt88s",
+    "start": 185,
+    "end": 260,
+    "what": "The meeting with Raul"
+   },
+   {
+    "video": "5o2AX0Kt88s",
+    "start": 895,
+    "end": 909,
+    "what": "Mission end"
+   }
+  ]
+ },
+ "P47": {
+  "slug": "ride-or-die",
+  "sections": [
+   {
+    "video": "UUpfW_4XApE",
+    "start": 0,
+    "end": 20,
+    "what": "Mission start"
+   },
+   {
+    "video": "UUpfW_4XApE",
+    "start": 547,
+    "end": 680,
+    "what": "Escape, car theft and gloating"
+   },
+   {
+    "video": "UUpfW_4XApE",
+    "start": 850,
+    "end": 868,
+    "what": "Mission end"
+   }
+  ]
+ },
+ "P48": {
+  "slug": "heist-setups",
+  "sections": [
+   {
+    "video": "Su4Th6NDrLA",
+    "start": 15028,
+    "end": 15053,
+    "what": "Sinfrontera National Bank"
+   },
+   {
+    "video": "Su4Th6NDrLA",
+    "start": 15732,
+    "end": 15757,
+    "what": "Security Expert"
+   },
+   {
+    "video": "Su4Th6NDrLA",
+    "start": 16325,
+    "end": 16350,
+    "what": "Company Property"
+   },
+   {
+    "video": "Su4Th6NDrLA",
+    "start": 18941,
+    "end": 18966,
+    "what": "Safe Word"
+   },
+   {
+    "video": "Su4Th6NDrLA",
+    "start": 19939,
+    "end": 19964,
+    "what": "The Missing Link"
+   },
+   {
+    "video": "Su4Th6NDrLA",
+    "start": 23407,
+    "end": 23432,
+    "what": "Hidden Charges"
+   }
+  ]
+ },
+ "P49": {
+  "slug": "bricked-up",
+  "sections": [
+   {
+    "video": "Su4Th6NDrLA",
+    "start": 24304,
+    "end": 24334,
+    "what": "Bricked Up starts (raid point not pinned: it is inside 6:45:04 to 7:08:16)"
+   }
+  ]
+ },
+ "P50": {
+  "slug": "valentina",
+  "sections": [
+   {
+    "video": "9hKY1Yy-7Vg",
+    "start": 0,
+    "end": 20,
+    "what": "Mission start"
+   },
+   {
+    "video": "9hKY1Yy-7Vg",
+    "start": 1010,
+    "end": 1110,
+    "what": "Back at the apartment until Valentina arrives"
+   }
+  ]
+ },
+ "P51": {
+  "slug": "cartel-heist",
+  "sections": [
+   {
+    "video": "BmbJh4BADIY",
+    "start": 662,
+    "end": 700,
+    "what": "Starting the heist"
+   },
+   {
+    "video": "BmbJh4BADIY",
+    "start": 1287,
+    "end": 1330,
+    "what": "Vault access"
+   },
+   {
+    "video": "BmbJh4BADIY",
+    "start": 1461,
+    "end": 1530,
+    "what": "The getaway"
+   }
+  ]
+ },
+ "P52": {
+  "slug": "hard-drive",
+  "sections": [
+   {
+    "video": "0EWzX-lGPek",
+    "start": 0,
+    "end": 30,
+    "what": "Lawyer Up opens"
+   },
+   {
+    "video": "qYBCLhD0eH0",
+    "start": 3045,
+    "end": 3140,
+    "what": "Raul and the hard drive"
+   }
+  ]
+ },
+ "P53": {
+  "slug": "megamundo",
+  "sections": [
+   {
+    "video": "cnMIzdc828g",
+    "start": 0,
+    "end": 20,
+    "what": "Mission start"
+   },
+   {
+    "video": "cnMIzdc828g",
+    "start": 1358,
+    "end": 1440,
+    "what": "Eliminate the gunmen"
+   },
+   {
+    "video": "cnMIzdc828g",
+    "start": 1666,
+    "end": 1730,
+    "what": "Into the helicopter"
+   },
+   {
+    "video": "cnMIzdc828g",
+    "start": 1915,
+    "end": 1940,
+    "what": "Outro"
+   }
+  ]
+ },
+ "P54": {
+  "slug": "workout-montage",
+  "sections": [
+   {
+    "video": "z86lNUD9PeU",
+    "start": 0,
+    "end": 223,
+    "what": "The whole montage (licensed music)"
+   }
+  ]
+ },
+ "P55": {
+  "slug": "lucia-into-gang",
+  "sections": [
+   {
+    "video": "hzEuRFQbqpA",
+    "start": 0,
+    "end": 20,
+    "what": "Making Gainz starts"
+   },
+   {
+    "video": "l3k3-UZpblc",
+    "start": 520,
+    "end": 638,
+    "what": "End of Blood Sweat and Gear"
+   }
+  ]
+ },
+ "P56": {
+  "slug": "power-play",
+  "sections": [
+   {
+    "video": "9iX0YjPqgds",
+    "start": 0,
+    "end": 20,
+    "what": "Mission start"
+   },
+   {
+    "video": "9iX0YjPqgds",
+    "start": 415,
+    "end": 500,
+    "what": "The getaway action"
+   },
+   {
+    "video": "9iX0YjPqgds",
+    "start": 1170,
+    "end": 1189,
+    "what": "Mission end"
+   }
+  ]
+ },
+ "P57": {
+  "slug": "airport-heist",
+  "sections": [
+   {
+    "video": "zKxhwgay3aE",
+    "start": 0,
+    "end": 25,
+    "what": "Briefing"
+   },
+   {
+    "video": "zKxhwgay3aE",
+    "start": 773,
+    "end": 850,
+    "what": "Vault heist"
+   },
+   {
+    "video": "zKxhwgay3aE",
+    "start": 1702,
+    "end": 1790,
+    "what": "Airport firefight"
+   },
+   {
+    "video": "zKxhwgay3aE",
+    "start": 2577,
+    "end": 2610,
+    "what": "Aftermath"
+   }
+  ]
+ },
+ "P58": {
+  "slug": "ending",
+  "sections": [
+   {
+    "video": "jh1zH8JHDFA",
+    "start": 10152,
+    "end": 10172,
+    "what": "The End of the Road starts"
+   },
+   {
+    "video": "jh1zH8JHDFA",
+    "start": 11300,
+    "end": 11376,
+    "what": "The final escape"
+   },
+   {
+    "video": "jh1zH8JHDFA",
+    "start": 11376,
+    "end": 11560,
+    "what": "Best ending"
+   }
+  ]
+ }
+}

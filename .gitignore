@@ -1,8 +1,6 @@
-# Footage stays private: never push clips to the public Pages repo
+# 1080p shoot files stay off GitHub (too big: one is over GitHub's 100 MB file limit)
 react-clips/
-clips/
-*.mp4
+react-online/*.mp4
 *.mov
 .DS_Store
 .claude/
-react-online/
