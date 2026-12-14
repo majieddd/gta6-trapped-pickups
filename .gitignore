@@ -1,0 +1,6 @@
+# Footage stays private: never push clips to the public Pages repo
+react-clips/
+clips/
+*.mp4
+*.mov
+.DS_Store

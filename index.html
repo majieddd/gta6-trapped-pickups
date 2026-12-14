@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>GTA6 Trapped pickups</title>
-<meta name="claude:search" content="A filterable pickup shot list for a video edit: every pickup, VO line and gameplay capture still needed, with timecodes. Tabs switch between all pickups, pickup footage, VO and ADR, and other notes; chips filter by cast member, and a timeline strip marks where each item sits in the cut. Works like a production call sheet or shot list tracker.">
+<meta name="claude:search" content="A filterable pickup shot list for a video edit: every pickup, VO line and gameplay capture still needed, with timecodes. Tabs switch between all pickups, pickup footage, VO and ADR, react footage and other notes; chips filter by cast member, each item has a done checkbox, and a timeline strip marks where each item sits in the cut. React footage lists the clip for the cast to react to, or what to keep once it is captured. Works like a production call sheet or shot list tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ main{padding-block:8px 48px}
 .count{color:var(--mute);font-size:15px;margin:14px 0 4px}
 h2{font:400 28px/1.1 Bangers,Impact,sans-serif;letter-spacing:.4px;margin:28px 0 10px;color:var(--ink)}
 h2 small{font:500 14px "DM Sans",sans-serif;color:var(--mute);margin-left:8px;letter-spacing:0}
-.it{display:grid;grid-template-columns:118px minmax(0,1fr) 190px;gap:16px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.it{display:grid;grid-template-columns:44px 118px minmax(0,1fr) 190px;gap:16px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
 .it.hl{background:var(--soft);border-radius:12px;padding-inline:12px;transition:background .3s}
 .tc{font:400 26px/1 Bangers,Impact,sans-serif;letter-spacing:.5px}
 .tc small{display:block;font:500 13px/1.4 "DM Sans",sans-serif;color:var(--mute);letter-spacing:0;margin-top:6px}
@@ -87,9 +87,30 @@ h2 small{font:500 14px "DM Sans",sans-serif;color:var(--mute);margin-left:8px;le
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:20px 36px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
+.ck{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;margin-top:-9px}
+.ck input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--mute);border-radius:8px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.ck input:checked{background:var(--sea);border-color:var(--sea)}
+.ck input:checked::after{content:"";width:7px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.it.done .what,.it.done .tc{text-decoration:line-through;text-decoration-thickness:2px;opacity:.5}
+.it.done .note,.it.done .react,.it.done .who,.it.done .moment{opacity:.55}
+.react{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.react h3{font:700 14px/1.3 "DM Sans",sans-serif;margin:0 0 4px;color:var(--ink)}
+.react video{width:100%;max-width:560px;aspect-ratio:16/9;border-radius:8px;background:#000;display:block;margin:8px 0 6px}
+.react .file{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.react ol{margin:4px 0 0;padding-left:20px;font-size:14px}
+.react li{margin:3px 0;overflow-wrap:anywhere}
+.react a{color:var(--cam);font-weight:500}
+.react .moment b{color:var(--ink);font-weight:700}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:14px 0 4px}
+.top .count{margin:0}
+.prog{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.prog .pb{width:150px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--sea)}
+.tl .pin.dn{box-shadow:0 0 0 2px #fff inset;opacity:.45}
 @media(max-width:760px){
 .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.it{grid-template-columns:minmax(0,1fr);gap:8px}
+.it{grid-template-columns:44px minmax(0,1fr);gap:6px 10px}
+.it>:not(.ck){grid-column:2}.it>.ck{grid-row:1/span 3}
 .tc{display:flex;align-items:baseline;gap:10px}.tc small{display:inline;margin:0}
 .tags{flex-direction:row;flex-wrap:wrap}
 .tl .lab.hide-s{display:none}
@@ -122,18 +143,20 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
         <option>Find existing first</option>
       </select>
       <button class="act" id="copy" type="button">Copy this list</button>
+      <button class="chip plain" id="hide" type="button" aria-pressed="false">Hide done</button>
+      <button class="act" id="copy" type="button">Copy this list</button>
       <button class="act ghost" id="clear" type="button">Clear filters</button>
     </div>
   </div>
 </div>
 
 <main class="wrap">
-  <p class="count" id="count"></p>
+  <div class="top"><p class="count" id="count"></p><div class="prog" id="prog"></div></div>
   <div id="list"></div>
 </main>
 
 <footer>
-  <div class="wrap">Built from the V2 assembly review: on-screen editor notes plus Frame.io comments #1–#30. "Find existing first" means check the raw footage before booking a pickup.</div>
+  <div class="wrap">Built from the V2 assembly review: on-screen editor notes plus Frame.io comments #1–#30. "Find existing first" means check the raw footage before booking a pickup. Done ticks are saved in this browser only. React footage marked "from V2" is cut from the assembly with a few seconds either side; "not captured yet" moments list what to keep once the footage exists.</div>
 </footer>
 <div id="toast" role="status"></div>
 
@@ -238,27 +261,73 @@ const O=[
 ['25:10',1510,'STEALING A CRUISE SHIP MYTH (label)','Graphic','On-screen note'],
 ['25:29–25:36',1529,'POSSIBLE AI HERE SOMEWHERE OF HIM TAKING IT (LIKE THE ORIGINAL MYTHS VIDEO?)','VFX / AI','On-screen note'],
 ['27:28',1648,'SCORE GRAPHIC','Graphic','On-screen note']
-].map(a=>({tc:a[0],t:a[1],note:a[2],cat:a[3],src:a[4]}));
+].map((a,i)=>({id:'O'+String(i+1).padStart(2,'0'),tc:a[0],t:a[1],note:a[2],cat:a[3],src:a[4]}));
+// React footage. v2: clip cut from the V2 assembly (file = clips/<v2>.mp4 in the private copy). beat/around: not captured yet.
+const RV=(v2,range,file,what)=>({v2,range,file,what});
+const RC=(beat,around)=>({beat,around,online:[]});
+const MIS='the mission-start cutscene (15–20 s) before it and the mission-passed screen (5–10 s) after';
+const CH=n=>RC(`Chapter ${n} title card`,`the last 30 s of the final Chapter ${n-1} mission before it and the first 15 s of Chapter ${n} after`);
+const REACT={
+ P03:RV('P03','0:02–1:15','P03_react_V2_0m02-1m15_game-start','Everyone starting the game: Logan and Bates react over this section'),
+ P08:RV('P08','4:32–4:55','P08_react_V2_4m32-4m55_jason-scene','The Jason scene that opens the between-challenge gameplay'),
+ P15:RV('DONNIE','7:00–7:50','P15-P16_react_V2_7m00-7m50_donnie-mission','The Donnie mission as it is cut now (the deal going bad still has to be captured)'),
+ P16:RV('DONNIE','7:00–7:50','P15-P16_react_V2_7m00-7m50_donnie-mission','The Donnie mission as it is cut now, for the re-record and reactions'),
+ P18:RV('P18','7:46–8:08','P18_react_V2_7m46-8m08_handshake','The handshake scene with a few seconds either side'),
+ P20:RV('P20','8:08–8:52','P20_react_V2_8m08-8m52_night-drive-balcony','The night drive into the balcony scene'),
+ P23:RV('P23','10:25–10:56','P23_react_V2_10m25-10m56_logan-eliminated','The end of Challenge 2 through Logan\'s elimination'),
+ P27:RV('LAST','17:36–21:30','P27-P28_react_V2_17m36-21m30_last-ch2-mission','The whole last Chapter 2 mission as it is cut now'),
+ P28:RV('LAST','17:36–21:30','P27-P28_react_V2_17m36-21m30_last-ch2-mission','The whole last Chapter 2 mission: Tanner and Kat react over it'),
+ P32:RV('P32','21:44–22:10','P32_react_V2_21m44-22m10_crab-island','The Crab Island myth as it is cut now'),
+ P35:RV('P35','22:54–23:08','P35_react_V2_22m54-23m08_c4-doors','The doors that should be blown with C4'),
+ P36:RV('P36','23:04–23:14, 23:38–24:05, 25:34–27:30','P36_react_V2_tanner-myths_23m04-14_23m38-24m05_25m34-27m30','Tanner\'s three myth sections, joined into one clip'),
+ P09:RC('Chapter 1 complete, into Chapter 2','the last 30 s of the final Chapter 1 mission before it and the first 15 s of Chapter 2 after'),
+ P24:CH(3),P29:CH(4),P38:CH(5),
+ P33:RC('The Bigfoot reveal','about 20 s of the search before it and 10 s of aftermath'),
+ P39:RC('Finding someone stealing the pain meds from the ambulance',MIS),
+ P40:RC('Meeting Vicki, then her boss (Shawn\'s POV exists; the remaining players still need it)',MIS),
+ P41:RC('Robbing Dr. Bill turning into the big gunfight',MIS),
+ P42:RC('Jason and Lucia robbing the strip club',MIS),
+ P43:RC('Arriving in Vice City',MIS),
+ P44:RC('Meeting Daquan',MIS),
+ P45:RC('Brian bringing up Raul',MIS),
+ P46:RC('The first meeting with Raul',MIS),
+ P47:RC('The funniest beat of Ride or Die',MIS),
+ P48:RC('The key beat of each heist setup (one short clip per setup)',MIS),
+ P49:RC('The corrupt cops coming back',MIS),
+ P50:RC('Meeting Valentina',MIS),
+ P51:RC('The heist\'s big moment and the getaway',MIS),
+ P52:RC('Handing Raul the hard drive',MIS),
+ P53:RC('The peak of the Megamundo action sequence',MIS),
+ P54:RC('Lucia\'s training montage',MIS),
+ P55:RC('Lucia being let into the gang',MIS),
+ P56:RC('The takeover / power play beat',MIS),
+ P57:RC('The peak of the airport heist',MIS),
+ P58:RC('The final cutscene into the credits','about a minute of the final mission\'s climax before it and the first 15 s of credits after')
+};
 const DUR=1887;
 const MARKS=[[78,'C1'],[527,'C2'],[654,'C3'],[1289,'C4'],[1675,'Best missions']];
-const TABS=[['all','All pickups'],['footage','Pickup footage'],['vo','VO / ADR'],['other','Other notes']];
-const S={tab:'all',type:'',cast:'',st:'',q:''};
+const TABS=[['all','All pickups'],['footage','Pickup footage'],['vo','VO / ADR'],['react','React footage'],['other','Other notes']];
+const S={tab:'all',type:'',cast:'',st:'',q:'',hide:false};
+let DONE=new Set(), CLIPS=new Set();
+try{DONE=new Set(JSON.parse(localStorage.getItem('pickups-done')||'[]'))}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('pickups-done',JSON.stringify([...DONE]))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const castOf=id=>CAST.find(c=>c.id===id);
 const typeCls={c:'t-cam',g:'t-game',v:'t-vo'}, typeCol={c:'#3cc9c4',g:'#ff6b92',v:'#ffc233'};
 const stCls=s=>s==='Needed'?'s-need':s==='Find existing first'?'s-find':'s-oth';
 
-function inTab(it,tab){return tab==='all'?true:tab==='vo'?it.type==='v':tab==='footage'?it.type!=='v':false}
+function inTab(it,tab){return tab==='all'?true:tab==='vo'?it.type==='v':tab==='footage'?it.type!=='v':tab==='react'?!!REACT[it.id]:false}
 function match(it,ignoreCast){
   if(!inTab(it,S.tab))return false;
+  if(S.hide&&DONE.has(it.id))return false;
   if(S.tab==='footage'&&S.type&&it.type!==S.type)return false;
   if(!ignoreCast&&S.cast&&!it.cast.includes(S.cast))return false;
   if(S.st&&it.status!==S.st)return false;
-  if(S.q){const h=(it.id+' '+it.tc+' '+it.talent+' '+it.what+' '+it.moment+' '+it.src+' '+it.note).toLowerCase();if(!h.includes(S.q))return false}
+  if(S.q){const r=REACT[it.id]||{};const h=(it.id+' '+it.tc+' '+it.talent+' '+it.what+' '+it.moment+' '+it.src+' '+it.note+' '+(r.what||'')+' '+(r.beat||'')).toLowerCase();if(!h.includes(S.q))return false}
   return true;
 }
-function matchO(o){if(!S.q)return true;return (o.tc+' '+o.note+' '+o.cat+' '+o.src).toLowerCase().includes(S.q)}
+function matchO(o){if(S.hide&&DONE.has(o.id))return false;if(!S.q)return true;return (o.tc+' '+o.note+' '+o.cat+' '+o.src).toLowerCase().includes(S.q)}
 
 function figs(){
   const n=k=>I.filter(i=>i.type===k).length, f=I.filter(i=>i.status==='Find existing first').length;
@@ -273,7 +342,7 @@ function timeline(){
   $('tl').innerHTML=`<div class="bar"></div>${marks}${pins}<div class="ends"><span>0:00</span><span>15:00</span><span>31:27</span></div>`;
 }
 function tabs(){
-  const cnt={all:I.length,footage:I.filter(i=>i.type!=='v').length,vo:I.filter(i=>i.type==='v').length,other:O.length};
+  const cnt={all:I.length,footage:I.filter(i=>i.type!=='v').length,vo:I.filter(i=>i.type==='v').length,react:I.filter(i=>REACT[i.id]).length,other:O.length};
   $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${S.tab===k}">${l}<small>${cnt[k]}</small></button>`).join('');
 }
 function typeRow(){
@@ -295,47 +364,67 @@ function whoHtml(it){
   const vo=it.type==='v'?' (VO)':'';
   return `<div class="who">${it.cast.map(id=>{const c=castOf(id);return `<span><i style="background:${c.c}">${esc(c.n[0])}</i>${esc(c.n)}${vo}</span>`}).join('')}</div>`;
 }
+function ckHtml(id,label){return `<label class="ck" title="Mark done"><input type="checkbox" data-done="${id}" aria-label="Mark ${esc(label)} done"${DONE.has(id)?' checked':''}></label>`}
+function reactHtml(it){
+  const r=REACT[it.id];if(!r)return '';
+  if(r.v2){const has=CLIPS.has(r.v2);
+    return `<div class="react"><h3>React footage: from V2 ${esc(r.range)}</h3><div class="moment">${esc(r.what)}</div>`+
+      (has?`<video controls playsinline preload="metadata" src="clips/${esc(r.v2)}.mp4#t=0.5"></video>`:'')+
+      `<div class="file">${has?'1080p file for the shoot: ':'Clip file: '}${esc(r.file)}.mp4</div></div>`}
+  const on=r.online.map(o=>`<li><a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.t)}</a>${o.c?' · '+esc(o.c):''}${o.v?'':' · timestamp not checked'}</li>`).join('');
+  return `<div class="react"><h3>React footage: not captured yet</h3><div class="moment"><b>Main moment:</b> ${esc(r.beat)}. <b>Keep around it:</b> ${esc(r.around)}.</div>`+
+    (on?`<div class="file">Public footage found online (clear the rights before using it on camera):</div><ol>${on}</ol>`:'')+`</div>`;
+}
+function prog(){
+  const all=[...I,...O], d=all.filter(x=>DONE.has(x.id)).length;
+  $('prog').innerHTML=`<span>${d} of ${all.length} done</span><span class="pb"><i style="width:${d/all.length*100}%"></i></span>`;
+  $('hide').setAttribute('aria-pressed',S.hide);
+}
 function list(){
-  const L=$('list');
+  const L=$('list');prog();
   if(S.tab==='other'){
     const rows=O.filter(matchO);
     $('count').textContent=`${rows.length} notes that need no filming: graphics, VFX / AI fixes and edit notes`;
-    L.innerHTML=rows.length?rows.map(o=>`<div class="it"><div class="tc">${esc(o.tc)}</div><div><div class="what">${esc(o.note)}</div><div class="src">${esc(o.src)}</div></div><div class="tags"><span class="pill s-oth">${esc(o.cat)}</span></div></div>`).join(''):empty();
+    L.innerHTML=rows.length?rows.map(o=>`<div class="it${DONE.has(o.id)?' done':''}" id="${o.id}">${ckHtml(o.id,o.tc)}<div class="tc">${esc(o.tc)}</div><div><div class="what">${esc(o.note)}</div><div class="src">${esc(o.src)}</div></div><div class="tags"><span class="pill s-oth">${esc(o.cat)}</span></div></div>`).join(''):empty();
     return;
   }
   const rows=I.filter(i=>match(i));
   const who=S.cast?` for ${castOf(S.cast).n}`:'';
-  $('count').textContent=`${rows.length} of ${I.length} items${who}`;
+  $('count').textContent=S.tab==='react'?`${rows.length} pickups that need footage for the cast to react to${who}: ${rows.filter(i=>REACT[i.id].v2).length} cut from V2, ${rows.filter(i=>!REACT[i.id].v2).length} not captured yet`:`${rows.length} of ${I.length} items${who}`;
   if(!rows.length){L.innerHTML=empty();return}
   L.innerHTML=SEC.map(([k,l])=>{const r=rows.filter(i=>i.sec===k);if(!r.length)return '';
-    return `<h2>${esc(l)}<small>${r.length}</small></h2>`+r.map(it=>`<div class="it" id="${it.id}">
+    return `<h2>${esc(l)}<small>${r.length}</small></h2>`+r.map(it=>`<div class="it${DONE.has(it.id)?' done':''}" id="${it.id}">
+      ${ckHtml(it.id,it.id)}
       <div class="tc">${esc(it.tc)}<small>${it.id}</small></div>
       <div><div class="what">${esc(it.what)}</div><div class="moment">${esc(it.moment)}</div>${whoHtml(it)}
-        <div class="note"><b>${esc(it.src)}</b>${esc(it.note)}</div></div>
+        <div class="note"><b>${esc(it.src)}</b>${esc(it.note)}</div>${reactHtml(it)}</div>
       <div class="tags"><span class="pill ${typeCls[it.type]}">${T[it.type]}</span><span class="pill ${stCls(it.status)}">${esc(it.status)}</span></div>
     </div>`).join('')}).join('');
 }
 const empty=()=>`<div class="empty">Nothing matches these filters.</div>`;
-function pins(){for(const p of document.querySelectorAll('.pin')){const it=I.find(i=>i.id===p.dataset.id);p.classList.toggle('off',S.tab==='other'||!match(it))}}
+function pins(){for(const p of document.querySelectorAll('.pin')){const it=I.find(i=>i.id===p.dataset.id);p.classList.toggle('off',S.tab==='other'||!match(it));p.classList.toggle('dn',DONE.has(it.id))}}
 function render(){tabs();typeRow();castRow();list();pins();save()}
 function save(){
   const h=S.tab+(S.cast?'-'+S.cast:'');
   if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);
-  try{localStorage.setItem('pickups-filters',JSON.stringify({type:S.type,st:S.st}))}catch(e){}
+  try{localStorage.setItem('pickups-filters',JSON.stringify({type:S.type,st:S.st,hide:S.hide}))}catch(e){}
 }
 function load(){
   const h=location.hash.slice(1).split('-');
   S.tab=TABS.some(t=>t[0]===h[0])?h[0]:'all';
   S.cast=CAST.some(c=>c.id===h[1])?h[1]:'';
-  try{const p=JSON.parse(localStorage.getItem('pickups-filters')||'{}');S.type=p.type||'';S.st=p.st||'';}catch(e){}
+  try{const p=JSON.parse(localStorage.getItem('pickups-filters')||'{}');S.type=p.type||'';S.st=p.st||'';S.hide=!!p.hide;}catch(e){}
   $('st').value=S.st;
 }
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function asText(){
-  if(S.tab==='other')return O.filter(matchO).map(o=>`${o.tc}  ${o.note} (${o.cat}; ${o.src})`).join('\n');
+  const box=id=>DONE.has(id)?'[x]':'[ ]';
+  if(S.tab==='other')return O.filter(matchO).map(o=>`${box(o.id)} ${o.tc}  ${o.note} (${o.cat}; ${o.src})`).join('\n');
   const rows=I.filter(i=>match(i));
   const head=`GTA6 Trapped pickups${S.cast?' for '+castOf(S.cast).n:''} (${TABS.find(t=>t[0]===S.tab)[1]}), V2 timecodes`;
-  return head+'\n\n'+rows.map(i=>`${i.id}  ${i.tc}  [${T[i.type]} · ${i.status}]\n${i.what}\nWho: ${i.talent}\nMoment: ${i.moment}`).join('\n\n');
+  const rt=i=>{const r=REACT[i.id];if(!r)return '';if(r.v2)return `\nReact footage: V2 ${r.range} (${r.file}.mp4)`;
+    return `\nReact footage: not captured yet. Main moment: ${r.beat}. Keep ${r.around}.`+r.online.map(o=>`\n  Online: ${o.t}${o.c?' · '+o.c:''} ${o.u}`).join('')};
+  return head+'\n\n'+rows.map(i=>`${box(i.id)} ${i.id}  ${i.tc}  [${T[i.type]} · ${i.status}]\n${i.what}\nWho: ${i.talent}\nMoment: ${i.moment}${rt(i)}`).join('\n\n');
 }
 
 document.addEventListener('click',e=>{
@@ -349,7 +438,8 @@ document.addEventListener('click',e=>{
     const el=$(it.id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1600)}
     return;
   }
-  if(b.id==='clear'){S.type='';S.cast='';S.st='';S.q='';$('q').value='';$('st').value='';render();return}
+  if(b.id==='clear'){S.type='';S.cast='';S.st='';S.q='';S.hide=false;$('q').value='';$('st').value='';render();return}
+  if(b.id==='hide'){S.hide=!S.hide;render();return}
   if(b.id==='copy'){
     const txt=asText();
     try{navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy was blocked here'))}catch(err){toast('Copy was blocked here')}
@@ -358,8 +448,16 @@ document.addEventListener('click',e=>{
 $('q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();list();pins();castRow()});
 $('st').addEventListener('change',e=>{S.st=e.target.value;render()});
 window.addEventListener('hashchange',()=>{load();render()});
+$('list').addEventListener('change',e=>{
+  const c=e.target.closest('[data-done]');if(!c)return;
+  const id=c.dataset.done;c.checked?DONE.add(id):DONE.delete(id);saveDone();
+  if(S.hide){render();return}
+  c.closest('.it').classList.toggle('done',c.checked);prog();pins();
+});
 
 figs();timeline();load();render();
+// Clips ship only with the private copy; the public page shows the clip names without players.
+fetch('clips/clips.json').then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){CLIPS=new Set(a.map(String));list()}}).catch(()=>{});
 }
 </script>
 </body>
