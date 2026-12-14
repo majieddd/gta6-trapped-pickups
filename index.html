@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>GTA6 Trapped pickups</title>
-<meta name="claude:search" content="A filterable pickup shot list for a video edit: every pickup, VO line and gameplay capture still needed, with timecodes. Tabs switch between all pickups, pickup footage, VO and ADR, react footage and other notes; chips filter by cast member, each item has a done checkbox, and a timeline strip marks where each item sits in the cut. React footage lists the clip for the cast to react to, or what to keep once it is captured. Works like a production call sheet or shot list tracker.">
+<meta name="claude:search" content="A filterable pickup shot list for a video edit: every pickup, VO line and gameplay capture still needed, with timecodes. Tabs switch between all pickups, pickup footage, VO and ADR, react footage and other notes; chips filter by cast member, each item has a done checkbox, and a timeline strip marks where each item sits in the cut. React footage lists the clip for the cast to react to, or, for moments still to capture, the mission, what to keep and public walkthrough links. Works like a production call sheet or shot list tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -304,6 +304,36 @@ const REACT={
  P57:RC('The peak of the airport heist',MIS),
  P58:RC('The final cutscene into the credits','about a minute of the final mission\'s climax before it and the first 15 s of credits after')
 };
+// Public no-commentary walkthroughs found online (titles and channels checked; timestamps from each video's chapter list). [label, channel, url, timestamp checked?]
+const Y='https://www.youtube.com/watch?v=';
+const ONLINE={
+ P09:['Discharge Time, then What\'s in the Bag?',[['Discharge Time, last Chapter 1 mission (getaway at 11:25)','GTA Series Videos',Y+'dckQ56Ro5_0&t=685s'],['What\'s in the Bag?, first Chapter 2 mission','GTA Series Videos',Y+'YuS9EunFmrs']]],
+ P24:['Checking Out, then Welcome to Vice City',[['Checking Out into Chapter 3, in the full Chapter 2 video at 2:43:23','Perfect Score',Y+'PONwxNK7Hss&t=9803s'],['Welcome to Vice City, first Chapter 3 mission','GTA Series Videos',Y+'O0TGMmuaaUE']]],
+ P29:['The Cartel Heist, then Ocean Beach',[['Into Chapter 4, in the full Chapter 3 video at 11:02:03 (age-gated)','BeardBear',Y+'ypSCU_GuCCA&t=39723s'],['Ocean Beach, first Chapter 4 mission','GTA Series Videos',Y+'2goxJYA1HdY']]],
+ P38:['Starting From Zero, then Bird in the Hand',[['Starting From Zero, last Chapter 4 mission, at 8:08:50','Perfect Score',Y+'qYBCLhD0eH0&t=29330s'],['Bird in the Hand, start of the full Chapter 5 video','BeardBear',Y+'jh1zH8JHDFA']]],
+ P33:['Skunk Ape encounter (Skunk Apeology 101)',[['First Skunk Ape (Bigfoot) encounter','GTA Series Videos',Y+'D7KLT5aMvvk'],['Skunk Apeology 101 quest, endings from 24:36','Techzamazing',Y+'4SOON1kBdL8']]],
+ P39:['Ambulance Chasers',[['Ambulance Chasers, full mission','GTA Series Videos',Y+'rT7mEeUlagU'],['Same mission in the full Chapter 2 video at 47:48','Perfect Score',Y+'PONwxNK7Hss&t=2868s']]],
+ P40:['Just Moved In, then Girls\' Trip',[['Girls\' Trip: Vicki, Delights and the boss\'s back office','GTA Series Videos',Y+'I3LZ5yDLClE'],['Just Moved In (first meets Vicki) at 9:47, Girls\' Trip at 10:32','Perfect Score',Y+'PONwxNK7Hss&t=587s']]],
+ P41:['Slam Dunk',[['Slam Dunk: Dunk and Lucia kidnap Dr. Bill','GTA Series Videos',Y+'sad_2h4bqTU'],['Same mission in the full Chapter 2 video at 1:03:52','Perfect Score',Y+'PONwxNK7Hss&t=3832s']]],
+ P42:['Afternoon Delight',[['Afternoon Delight: strip club robbery at 12:01','GTA Series Videos',Y+'SgYSf7nELuk&t=721s'],['Same mission in the full Chapter 2 video from 2:01:08','Perfect Score',Y+'PONwxNK7Hss&t=7268s']]],
+ P43:['Checking Out',[['Checking Out: confrontation at 2:03, pursuit at 8:33','GTA Series Videos',Y+'ALuzezVU_JQ'],['Same mission in the full Chapter 2 video at 2:43:23','Perfect Score',Y+'PONwxNK7Hss&t=9803s']]],
+ P44:['Boobie Time (Dre\'Quan is introduced in Welcome to Vice City)',[['Boobie Time, full mission','GTA Series Videos',Y+'Jt_SeKD9A8c'],['Welcome to Vice City, where Dre\'Quan is introduced','GTA Series Videos',Y+'O0TGMmuaaUE']]],
+ P45:['Meet the Heders',[['Meet the Heders, in the full Chapter 3 video at 1:41:48','Perfect Score',Y+'Su4Th6NDrLA&t=6108s'],['Meet the Heders, full mission','kopytko',Y+'y5PFNTOfY1o']]],
+ P46:['First Impressions',[['First Impressions: meeting Raul at 3:15','GTA Series Videos',Y+'5o2AX0Kt88s&t=195s'],['Same mission in the full Chapter 3 video at 2:43:30','Perfect Score',Y+'Su4Th6NDrLA&t=9810s']]],
+ P47:['Ride or Die',[['Ride or Die, full mission','GTA Series Videos',Y+'UUpfW_4XApE'],['Same mission in the full Chapter 3 video at 3:47:11','Perfect Score',Y+'Su4Th6NDrLA&t=13631s']]],
+ P48:['Sinfrontera National Bank, Security Expert, Company Property, Safe Word, The Missing Link, Hidden Charges',[['All six setups in the full Chapter 3 video: 4:10:28, 4:22:12, 4:32:05, 5:15:41, 5:32:19, 6:30:07','Perfect Score',Y+'Su4Th6NDrLA&t=15028s'],['Sinfrontera National Bank, first setup','GTA Series Videos',Y+'rbZ14GAvvpU']]],
+ P49:['Bricked Up',[['Bricked Up, in the full Chapter 3 video at 6:45:04','Perfect Score',Y+'Su4Th6NDrLA&t=24304s'],['Bricked Up, full mission (age-gated)','GTA Series Videos',Y+'78XC4O0BJ28']]],
+ P50:['Credit Check',[['Credit Check: Valentina is back at the apartment near the end','GTA Series Videos',Y+'9hKY1Yy-7Vg'],['Same mission in the full Chapter 3 video at 3:24:13','Perfect Score',Y+'Su4Th6NDrLA&t=12253s']]],
+ P51:['The Cartel Heist',[['The Cartel Heist: heist starts at 11:02, getaway at 24:21','GTA Series Videos',Y+'BmbJh4BADIY&t=662s'],['The Cartel Heist, bad-run finale','GTA Series Videos',Y+'i8hwUVFOz8s']]],
+ P52:['Lawyer Up, then Heavy Lifting',[['Lawyer Up, full mission','GTA Series Videos',Y+'0EWzX-lGPek'],['Heavy Lifting (hard drive to Raul), full Chapter 4 video at 44:55','Perfect Score',Y+'qYBCLhD0eH0&t=2695s']]],
+ P53:['Party Hard',[['Party Hard, full mission','GTA Series Videos',Y+'bPT0HIQkMak'],['Party Hard: Megamundo action from 16:26','Boss Fight Database',Y+'cnMIzdc828g&t=986s']]],
+ P54:['Making Gainz (montage; it uses licensed music)',[['Lucia workout montage, montage only','Fiestaneer',Y+'z86lNUD9PeU'],['Lucia gym montage','Shirrako',Y+'uT5uWUBaqOg',false]]],
+ P55:['Making Gainz, then Blood Sweat and Gear',[['Making Gainz, full mission','GTA Series Videos',Y+'hzEuRFQbqpA'],['Blood Sweat and Gear, full mission','GTA Series Videos',Y+'l3k3-UZpblc']]],
+ P56:['Power Play (no mission is called VCIA Takeover)',[['Power Play, in the full Chapter 4 video at 5:12:11','Perfect Score',Y+'qYBCLhD0eH0&t=18731s'],['Power Play, full mission','VIStation',Y+'9iX0YjPqgds']]],
+ P57:['VCIA Takedown',[['VCIA Takedown: vault at 12:53, firefight at 28:22','Syrekx',Y+'zKxhwgay3aE'],['Same mission in the full Chapter 4 video at 6:53:20','Perfect Score',Y+'qYBCLhD0eH0&t=24800s']]],
+ P58:['The End of the Road',[['The End of the Road at 2:49:12, best ending at 3:09:36','BeardBear',Y+'jh1zH8JHDFA&t=10152s'],['The End of the Road, full mission','Boss Fight Database',Y+'qHoSGF92Kvs']]]
+};
+for(const [id,[m,links]] of Object.entries(ONLINE)){if(REACT[id]){REACT[id].m=m;REACT[id].online=links.map(([t,c,u,v])=>({t,c,u,v:v!==false}))}}
 const DUR=1887;
 const MARKS=[[78,'C1'],[527,'C2'],[654,'C3'],[1289,'C4'],[1675,'Best missions']];
 const TABS=[['all','All pickups'],['footage','Pickup footage'],['vo','VO / ADR'],['react','React footage'],['other','Other notes']];
@@ -372,8 +402,9 @@ function reactHtml(it){
       (has?`<video controls playsinline preload="metadata" src="clips/${esc(r.v2)}.mp4#t=0.5"></video>`:'')+
       `<div class="file">${has?'1080p file for the shoot: ':'Clip file: '}${esc(r.file)}.mp4</div></div>`}
   const on=r.online.map(o=>`<li><a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.t)}</a>${o.c?' · '+esc(o.c):''}${o.v?'':' · timestamp not checked'}</li>`).join('');
-  return `<div class="react"><h3>React footage: not captured yet</h3><div class="moment"><b>Main moment:</b> ${esc(r.beat)}. <b>Keep around it:</b> ${esc(r.around)}.</div>`+
-    (on?`<div class="file">Public footage found online (clear the rights before using it on camera):</div><ol>${on}</ol>`:'')+`</div>`;
+  return `<div class="react"><h3>React footage: not captured yet</h3>`+(r.m?`<div class="moment"><b>Mission in the game:</b> ${esc(r.m)}</div>`:'')+
+    `<div class="moment"><b>Main moment:</b> ${esc(r.beat)}. <b>Keep around it:</b> ${esc(r.around)}.</div>`+
+    (on?`<div class="file">Public no-commentary footage found online (other creators' videos: clear the rights before showing it on camera):</div><ol>${on}</ol>`:'')+`</div>`;
 }
 function prog(){
   const all=[...I,...O], d=all.filter(x=>DONE.has(x.id)).length;
@@ -423,7 +454,7 @@ function asText(){
   const rows=I.filter(i=>match(i));
   const head=`GTA6 Trapped pickups${S.cast?' for '+castOf(S.cast).n:''} (${TABS.find(t=>t[0]===S.tab)[1]}), V2 timecodes`;
   const rt=i=>{const r=REACT[i.id];if(!r)return '';if(r.v2)return `\nReact footage: V2 ${r.range} (${r.file}.mp4)`;
-    return `\nReact footage: not captured yet. Main moment: ${r.beat}. Keep ${r.around}.`+r.online.map(o=>`\n  Online: ${o.t}${o.c?' · '+o.c:''} ${o.u}`).join('')};
+    return `\nReact footage: not captured yet.${r.m?' Mission: '+r.m+'.':''} Main moment: ${r.beat}. Keep ${r.around}.`+r.online.map(o=>`\n  Online: ${o.t}${o.c?' · '+o.c:''} ${o.u}`).join('')};
   return head+'\n\n'+rows.map(i=>`${box(i.id)} ${i.id}  ${i.tc}  [${T[i.type]} · ${i.status}]\n${i.what}\nWho: ${i.talent}\nMoment: ${i.moment}${rt(i)}`).join('\n\n');
 }
 
