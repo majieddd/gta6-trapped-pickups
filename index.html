@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>GTA6 Trapped pickups</title>
-<meta name="claude:search" content="A filterable pickup shot list for a video edit: every pickup, VO line and gameplay capture still needed, with timecodes. Tabs switch between all pickups, pickup footage, VO and ADR, react footage and other notes; chips filter by cast member, each item has a done checkbox, and a timeline strip marks where each item sits in the cut. React footage lists the clip for the cast to react to, or, for moments still to capture, the mission, what to keep and public walkthrough links. Works like a production call sheet or shot list tracker.">
+<meta name="claude:search" content="A filterable pickup shot list for a video edit: every pickup, VO line and gameplay capture still needed, with timecodes. Tabs switch between all pickups, pickup footage, VO and ADR, react footage and other notes; chips filter by cast member, each item has a done checkbox, and a timeline strip marks where each item sits in the cut. React footage lists the clip for the cast to react to, or, for moments still to capture, the mission, what to keep, a timed cut list and public walkthrough links. Works like a production call sheet or shot list tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </main>
 
 <footer>
-  <div class="wrap">Built from the V2 assembly review: on-screen editor notes plus Frame.io comments #1–#30. "Find existing first" means check the raw footage before booking a pickup. Done ticks are saved in this browser only. React footage marked "from V2" is cut from the assembly with a few seconds either side; "not captured yet" moments list what to keep once the footage exists.</div>
+  <div class="wrap">Built from the V2 assembly review: on-screen editor notes plus Frame.io comments #1–#30. "Find existing first" means check the raw footage before booking a pickup. Done ticks are saved in this browser only. React footage marked "from V2" is cut from the assembly with a few seconds either side; "not captured yet" moments list what to keep, plus a cut list of exact sections from public walkthroughs; each cut-list time links to that point in the video.</div>
 </footer>
 <div id="toast" role="status"></div>
 
@@ -334,6 +334,36 @@ const ONLINE={
  P58:['The End of the Road',[['The End of the Road at 2:49:12, best ending at 3:09:36','BeardBear',Y+'jh1zH8JHDFA&t=10152s'],['The End of the Road, full mission','Boss Fight Database',Y+'qHoSGF92Kvs']]]
 };
 for(const [id,[m,links]] of Object.entries(ONLINE)){if(REACT[id]){REACT[id].m=m;REACT[id].online=links.map(([t,c,u,v])=>({t,c,u,v:v!==false}))}}
+// Cut list for each online react clip: [video, start s, end s, what]. Built by react-online/cut_online.py once the sources are downloaded.
+const CUTS={
+ P09:[["dckQ56Ro5_0", 745, 837, "End of the getaway and the mission end"],["YuS9EunFmrs", 0, 30, "Chapter 2 opens"]],
+ P24:[["ALuzezVU_JQ", 567, 627, "End of the pursuit, leaving for Vice City"],["O0TGMmuaaUE", 0, 30, "Chapter 3 opens"]],
+ P29:[["BmbJh4BADIY", 1580, 1697, "Heist aftermath"],["2goxJYA1HdY", 0, 30, "Chapter 4 opens"]],
+ P38:[["qYBCLhD0eH0", 30787, 30887, "End of Starting From Zero"],["jh1zH8JHDFA", 0, 30, "Chapter 5 opens"]],
+ P33:[["D7KLT5aMvvk", 0, 211, "The whole first encounter"]],
+ P39:[["rT7mEeUlagU", 0, 216, "The whole mission"]],
+ P40:[["I3LZ5yDLClE", 0, 25, "Mission start with Vicki"],["I3LZ5yDLClE", 430, 640, "Waiting for Frankie through meeting him in the office"]],
+ P41:[["sad_2h4bqTU", 0, 35, "Dunk brings up Dr. Bill"],["sad_2h4bqTU", 530, 640, "Confronting Dr. Bill"],["sad_2h4bqTU", 890, 985, "The shootout"]],
+ P42:[["SgYSf7nELuk", 721, 751, "Afternoon Delight starts"],["SgYSf7nELuk", 1455, 1570, "Robbing Frankie's office"]],
+ P43:[["ALuzezVU_JQ", 0, 20, "Leaving the motel"],["ALuzezVU_JQ", 513, 627, "High-speed pursuit to the end"]],
+ P44:[["Jt_SeKD9A8c", 15, 95, "Dre'Quan"],["Jt_SeKD9A8c", 735, 830, "Boobie lets them in"],["Jt_SeKD9A8c", 882, 897, "Mission end"]],
+ P45:[["y5PFNTOfY1o", 0, 20, "Mission start"],["y5PFNTOfY1o", 585, 665, "Brian brings up Raul"],["y5PFNTOfY1o", 770, 800, "\"This Raul?\""]],
+ P46:[["5o2AX0Kt88s", 0, 20, "Mission start"],["5o2AX0Kt88s", 185, 260, "The meeting with Raul"],["5o2AX0Kt88s", 895, 909, "Mission end"]],
+ P47:[["UUpfW_4XApE", 0, 20, "Mission start"],["UUpfW_4XApE", 547, 680, "Escape, car theft and gloating"],["UUpfW_4XApE", 850, 868, "Mission end"]],
+ P48:[["Su4Th6NDrLA", 15028, 15053, "Sinfrontera National Bank"],["Su4Th6NDrLA", 15732, 15757, "Security Expert"],["Su4Th6NDrLA", 16325, 16350, "Company Property"],["Su4Th6NDrLA", 18941, 18966, "Safe Word"],["Su4Th6NDrLA", 19939, 19964, "The Missing Link"],["Su4Th6NDrLA", 23407, 23432, "Hidden Charges"]],
+ P49:[["Su4Th6NDrLA", 24304, 24334, "Bricked Up starts (raid point not pinned: it is inside 6:45:04 to 7:08:16)"]],
+ P50:[["9hKY1Yy-7Vg", 0, 20, "Mission start"],["9hKY1Yy-7Vg", 1010, 1110, "Back at the apartment until Valentina arrives"]],
+ P51:[["BmbJh4BADIY", 662, 700, "Starting the heist"],["BmbJh4BADIY", 1287, 1330, "Vault access"],["BmbJh4BADIY", 1461, 1530, "The getaway"]],
+ P52:[["0EWzX-lGPek", 0, 30, "Lawyer Up opens"],["qYBCLhD0eH0", 3045, 3140, "Raul and the hard drive"]],
+ P53:[["cnMIzdc828g", 0, 20, "Mission start"],["cnMIzdc828g", 1358, 1440, "Eliminate the gunmen"],["cnMIzdc828g", 1666, 1730, "Into the helicopter"],["cnMIzdc828g", 1915, 1940, "Outro"]],
+ P54:[["z86lNUD9PeU", 0, 223, "The whole montage (licensed music)"]],
+ P55:[["hzEuRFQbqpA", 0, 20, "Making Gainz starts"],["l3k3-UZpblc", 520, 638, "End of Blood Sweat and Gear"]],
+ P56:[["9iX0YjPqgds", 0, 20, "Mission start"],["9iX0YjPqgds", 415, 500, "The getaway action"],["9iX0YjPqgds", 1170, 1189, "Mission end"]],
+ P57:[["zKxhwgay3aE", 0, 25, "Briefing"],["zKxhwgay3aE", 773, 850, "Vault heist"],["zKxhwgay3aE", 1702, 1790, "Airport firefight"],["zKxhwgay3aE", 2577, 2610, "Aftermath"]],
+ P58:[["jh1zH8JHDFA", 10152, 10172, "The End of the Road starts"],["jh1zH8JHDFA", 11300, 11376, "The final escape"],["jh1zH8JHDFA", 11376, 11560, "Best ending"]]
+};
+const VCH={"YuS9EunFmrs": "GTA Series Videos", "dckQ56Ro5_0": "GTA Series Videos", "O0TGMmuaaUE": "GTA Series Videos", "PONwxNK7Hss": "Perfect Score", "2goxJYA1HdY": "GTA Series Videos", "ypSCU_GuCCA": "BeardBear", "jh1zH8JHDFA": "BeardBear", "qYBCLhD0eH0": "Perfect Score", "D7KLT5aMvvk": "GTA Series Videos", "4SOON1kBdL8": "Techzamazing", "rT7mEeUlagU": "GTA Series Videos", "I3LZ5yDLClE": "GTA Series Videos", "sad_2h4bqTU": "GTA Series Videos", "SgYSf7nELuk": "GTA Series Videos", "ALuzezVU_JQ": "GTA Series Videos", "Jt_SeKD9A8c": "GTA Series Videos", "Su4Th6NDrLA": "Perfect Score", "y5PFNTOfY1o": "kopytko", "5o2AX0Kt88s": "GTA Series Videos", "UUpfW_4XApE": "GTA Series Videos", "rbZ14GAvvpU": "GTA Series Videos", "78XC4O0BJ28": "GTA Series Videos", "9hKY1Yy-7Vg": "GTA Series Videos", "BmbJh4BADIY": "GTA Series Videos", "i8hwUVFOz8s": "GTA Series Videos", "0EWzX-lGPek": "GTA Series Videos", "bPT0HIQkMak": "GTA Series Videos", "cnMIzdc828g": "Boss Fight Database", "uT5uWUBaqOg": "Shirrako", "z86lNUD9PeU": "Fiestaneer", "hzEuRFQbqpA": "GTA Series Videos", "l3k3-UZpblc": "GTA Series Videos", "9iX0YjPqgds": "VIStation", "zKxhwgay3aE": "Syrekx", "qHoSGF92Kvs": "Boss Fight Database"};
+
 const DUR=1887;
 const MARKS=[[78,'C1'],[527,'C2'],[654,'C3'],[1289,'C4'],[1675,'Best missions']];
 const TABS=[['all','All pickups'],['footage','Pickup footage'],['vo','VO / ADR'],['react','React footage'],['other','Other notes']];
@@ -394,6 +424,7 @@ function whoHtml(it){
   const vo=it.type==='v'?' (VO)':'';
   return `<div class="who">${it.cast.map(id=>{const c=castOf(id);return `<span><i style="background:${c.c}">${esc(c.n[0])}</i>${esc(c.n)}${vo}</span>`}).join('')}</div>`;
 }
+const tc=t=>t>=3600?`${Math.floor(t/3600)}:${String(Math.floor(t%3600/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`:`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
 function ckHtml(id,label){return `<label class="ck" title="Mark done"><input type="checkbox" data-done="${id}" aria-label="Mark ${esc(label)} done"${DONE.has(id)?' checked':''}></label>`}
 function reactHtml(it){
   const r=REACT[it.id];if(!r)return '';
@@ -402,8 +433,12 @@ function reactHtml(it){
       (has?`<video controls playsinline preload="metadata" src="clips/${esc(r.v2)}.mp4#t=0.5"></video>`:'')+
       `<div class="file">${has?'1080p file for the shoot: ':'Clip file: '}${esc(r.file)}.mp4</div></div>`}
   const on=r.online.map(o=>`<li><a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.t)}</a>${o.c?' · '+esc(o.c):''}${o.v?'':' · timestamp not checked'}</li>`).join('');
-  return `<div class="react"><h3>React footage: not captured yet</h3>`+(r.m?`<div class="moment"><b>Mission in the game:</b> ${esc(r.m)}</div>`:'')+
+  const cut=CUTS[it.id]||[], has=CLIPS.has(it.id), tot=cut.reduce((a,c)=>a+c[2]-c[1],0);
+  const cl=cut.map(([v,s,e,w])=>`<li><a href="${esc(Y+v+'&t='+s+'s')}" target="_blank" rel="noopener">${tc(s)}–${tc(e)}</a> · ${esc(w)} · ${esc(VCH[v]||'')}</li>`).join('');
+  return `<div class="react"><h3>React footage: ${has?'cut from public footage':'not captured yet'}</h3>`+(r.m?`<div class="moment"><b>Mission in the game:</b> ${esc(r.m)}</div>`:'')+
     `<div class="moment"><b>Main moment:</b> ${esc(r.beat)}. <b>Keep around it:</b> ${esc(r.around)}.</div>`+
+    (has?`<video controls playsinline preload="metadata" src="clips/${esc(it.id)}.mp4#t=0.5"></video>`:'')+
+    (cl?`<div class="file">React clip cut list (${tc(tot)} in all, sections joined in this order):</div><ol>${cl}</ol>`:'')+
     (on?`<div class="file">Public no-commentary footage found online (other creators' videos: clear the rights before showing it on camera):</div><ol>${on}</ol>`:'')+`</div>`;
 }
 function prog(){
@@ -454,7 +489,7 @@ function asText(){
   const rows=I.filter(i=>match(i));
   const head=`GTA6 Trapped pickups${S.cast?' for '+castOf(S.cast).n:''} (${TABS.find(t=>t[0]===S.tab)[1]}), V2 timecodes`;
   const rt=i=>{const r=REACT[i.id];if(!r)return '';if(r.v2)return `\nReact footage: V2 ${r.range} (${r.file}.mp4)`;
-    return `\nReact footage: not captured yet.${r.m?' Mission: '+r.m+'.':''} Main moment: ${r.beat}. Keep ${r.around}.`+r.online.map(o=>`\n  Online: ${o.t}${o.c?' · '+o.c:''} ${o.u}`).join('')};
+    return `\nReact footage: not captured yet.${r.m?' Mission: '+r.m+'.':''} Main moment: ${r.beat}. Keep ${r.around}.`+(CUTS[i.id]||[]).map(([v,s,e,w])=>`\n  Cut: ${tc(s)}–${tc(e)} ${w} (${VCH[v]||''}) ${Y}${v}&t=${s}s`).join('')+r.online.map(o=>`\n  Online: ${o.t}${o.c?' · '+o.c:''} ${o.u}`).join('')};
   return head+'\n\n'+rows.map(i=>`${box(i.id)} ${i.id}  ${i.tc}  [${T[i.type]} · ${i.status}]\n${i.what}\nWho: ${i.talent}\nMoment: ${i.moment}${rt(i)}`).join('\n\n');
 }
 
